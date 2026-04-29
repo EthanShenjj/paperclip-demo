@@ -188,7 +188,7 @@ export function RoutineVariablesEditor({
                                 : null,
                           })));
                         }}
-                        placeholder="high, medium, low"
+                        placeholder="高, 中, 低"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -201,7 +201,7 @@ export function RoutineVariablesEditor({
                         })))}
                       >
                         <SelectTrigger>
-                          <SelectValue placeholder="No default" />
+                          <SelectValue placeholder="无默认值" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="__unset__">No default</SelectItem>
@@ -264,7 +264,7 @@ export function RoutineVariablesHint() {
           type="button"
           onClick={() => setHelpOpen(true)}
           className="shrink-0 rounded-full p-0.5 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          aria-label="Show variable help"
+          aria-label="显示变量帮助"
         >
           <HelpCircle className="h-3.5 w-3.5" />
         </button>

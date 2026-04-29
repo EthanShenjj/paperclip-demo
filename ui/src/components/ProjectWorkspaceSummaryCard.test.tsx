@@ -223,8 +223,8 @@ describe("ProjectWorkspaceSummaryCard", () => {
     const branchTextButton = Array.from(container.querySelectorAll("button"))
       .find((button) => button.textContent === summary.branchName);
     const pathTextButton = container.querySelector(`button[title="${summary.cwd}"]`);
-    const branchIconButton = container.querySelector('button[aria-label="Copy branch"]');
-    const pathIconButton = container.querySelector('button[aria-label="Copy path"]');
+    const branchIconButton = container.querySelector('button[aria-label="复制分支"]');
+    const pathIconButton = container.querySelector('button[aria-label="复制路径"]');
 
     expect(branchTextButton).not.toBeNull();
     expect(pathTextButton).not.toBeNull();

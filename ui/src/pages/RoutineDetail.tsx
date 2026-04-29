@@ -667,7 +667,7 @@ export function RoutineDetail() {
   const currentProject = editDraft.projectId ? projectById.get(editDraft.projectId) ?? null : null;
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Repeat} message="Select a company to view routines." />;
+    return <EmptyState icon={Repeat} message="请选择公司以查看例行任务。" />;
   }
 
   if (isLoading) {
@@ -705,7 +705,7 @@ export function RoutineDetail() {
         <textarea
           ref={titleInputRef}
           className="flex-1 min-w-0 resize-none overflow-hidden bg-transparent text-xl font-bold outline-none placeholder:text-muted-foreground/50"
-          placeholder="Routine title"
+          placeholder="例行任务标题"
           rows={1}
           value={editDraft.title}
           onChange={(event) => {
@@ -803,9 +803,9 @@ export function RoutineDetail() {
             value={editDraft.assigneeAgentId}
             options={assigneeOptions}
             recentOptionIds={recentAssigneeIds}
-            placeholder="Assignee"
+            placeholder="负责人"
             noneLabel="No assignee"
-            searchPlaceholder="Search assignees..."
+            searchPlaceholder="搜索负责人..."
             emptyMessage="No assignees found."
             onChange={(assigneeAgentId) => {
               if (assigneeAgentId) trackRecentAssignee(assigneeAgentId);
@@ -849,9 +849,9 @@ export function RoutineDetail() {
             value={editDraft.projectId}
             options={projectOptions}
             recentOptionIds={recentProjectIds}
-            placeholder="Project"
+            placeholder="项目"
             noneLabel="No project"
-            searchPlaceholder="Search projects..."
+            searchPlaceholder="搜索项目..."
             emptyMessage="No projects found."
             onChange={(projectId) => {
               if (projectId) trackRecentProject(projectId);
@@ -893,7 +893,7 @@ export function RoutineDetail() {
         ref={descriptionEditorRef}
         value={editDraft.description}
         onChange={(description) => setEditDraft((current) => ({ ...current, description }))}
-        placeholder="Add instructions..."
+        placeholder="添加说明..."
         bordered={false}
         contentClassName="min-h-[120px] text-[15px] leading-7"
         mentions={mentionOptions}

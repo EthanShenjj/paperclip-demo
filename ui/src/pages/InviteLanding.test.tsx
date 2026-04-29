@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { i18n } from "@/i18n/config";
 import { InviteLandingPage } from "./InviteLanding";
 
 const getInviteMock = vi.hoisted(() => vi.fn());
@@ -70,7 +71,7 @@ async function flushReact() {
 describe("InviteLandingPage", () => {
   let container: HTMLDivElement;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     localStorage.clear();
     container = document.createElement("div");
     document.body.appendChild(container);
@@ -111,6 +112,7 @@ describe("InviteLandingPage", () => {
     signInEmailMock.mockResolvedValue(undefined);
     signUpEmailMock.mockResolvedValue(undefined);
     setSelectedCompanyIdMock.mockReset();
+    await i18n.changeLanguage("en");
   });
 
   afterEach(() => {

@@ -178,7 +178,7 @@ describe("IssueRunLedger", () => {
     expect(container.textContent).toContain("Empty response");
     expect(container.textContent).toContain("Blocked");
     expect(container.textContent).toContain("Failed");
-    expect(container.textContent).toContain("Completed");
+    expect(container.textContent).toContain("完成");
     expect(container.textContent).toContain("Needs follow-up");
     expect(container.textContent).toContain("Exhausted");
     expect(container.textContent).toContain("Continuation attempt 3");

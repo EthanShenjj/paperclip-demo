@@ -168,7 +168,7 @@ export function PluginSettings() {
           align="start"
           items={[
             { value: "configuration", label: "Configuration" },
-            { value: "status", label: "Status" },
+            { value: "status", label: "状态" },
           ]}
           value={activeTab}
           onValueChange={(value) => setActiveTab(value as "configuration" | "status")}

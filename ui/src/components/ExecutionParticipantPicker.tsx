@@ -89,7 +89,7 @@ export function ExecutionParticipantPicker({
     updatePolicy(next);
   };
 
-  const label = stageType === "review" ? "Reviewers" : "Approvers";
+  const label = stageType === "review" ? "评审人" : "审批人";
   const Icon = stageType === "review" ? Eye : ShieldCheck;
 
   return (

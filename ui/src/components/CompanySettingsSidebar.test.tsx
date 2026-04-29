@@ -4,6 +4,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { I18nTestProvider } from "@/test/I18nTestProvider";
 import { CompanySettingsSidebar } from "./CompanySettingsSidebar";
 
 const sidebarNavItemMock = vi.hoisted(() => vi.fn());
@@ -95,29 +96,31 @@ describe("CompanySettingsSidebar", () => {
 
     await act(async () => {
       root.render(
-        <QueryClientProvider client={queryClient}>
-          <CompanySettingsSidebar />
-        </QueryClientProvider>,
+        <I18nTestProvider>
+          <QueryClientProvider client={queryClient}>
+            <CompanySettingsSidebar />
+          </QueryClientProvider>
+        </I18nTestProvider>,
       );
     });
     await flushReact();
 
     expect(container.textContent).toContain("Paperclip");
-    expect(container.textContent).toContain("Company Settings");
-    expect(container.textContent).toContain("General");
-    expect(container.textContent).toContain("Access");
-    expect(container.textContent).toContain("Invites");
+    expect(container.textContent).toContain("公司设置");
+    expect(container.textContent).toContain("通用");
+    expect(container.textContent).toContain("访问");
+    expect(container.textContent).toContain("邀请");
     expect(sidebarNavItemMock).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "/company/settings",
-        label: "General",
+        label: "通用",
         end: true,
       }),
     );
     expect(sidebarNavItemMock).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "/company/settings/access",
-        label: "Access",
+        label: "访问",
         badge: 2,
         end: true,
       }),
@@ -125,7 +128,7 @@ describe("CompanySettingsSidebar", () => {
     expect(sidebarNavItemMock).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "/company/settings/invites",
-        label: "Invites",
+        label: "邀请",
         end: true,
       }),
     );

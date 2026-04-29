@@ -7,6 +7,7 @@ import { AGENT_ADAPTER_TYPES, getEnvironmentCapabilities } from "@paperclipai/sh
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CompanySettings } from "./CompanySettings";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { i18n } from "../i18n/config";
 
 const mockCompaniesApi = vi.hoisted(() => ({
   update: vi.fn(),
@@ -221,7 +222,7 @@ describe("CompanySettings", () => {
     await flushReact();
 
     const editButton = Array.from(container.querySelectorAll("button"))
-      .find((button) => button.textContent?.trim() === "Edit");
+      .find((button) => button.textContent?.trim() === i18n.t("pages.companySettings.edit"));
     expect(editButton).toBeTruthy();
 
     await act(async () => {

@@ -94,7 +94,7 @@ describe("SidebarCompanyMenu", () => {
 
     expect(container.textContent).toContain("Acme Labs");
 
-    const trigger = container.querySelector('button[aria-label="Open Acme Labs menu"]');
+    const trigger = container.querySelector('button[aria-label="打开 Acme Labs 菜单"]');
     expect(trigger).not.toBeNull();
 
     await act(async () => {

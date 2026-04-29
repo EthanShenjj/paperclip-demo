@@ -8,7 +8,7 @@ import { ChoosePathButton } from "../../components/PathInstructionsModal";
 const inputClass =
   "w-full rounded-md border border-border px-2.5 py-1.5 bg-transparent outline-none text-sm font-mono placeholder:text-muted-foreground/40";
 const instructionsFileHint =
-  "Absolute path to a markdown file (e.g. AGENTS.md) that defines this agent's behavior. Injected into the system prompt at runtime.";
+  "用于定义代理行为的 Markdown 文件绝对路径（例如 AGENTS.md），运行时会注入系统提示词。";
 
 export function HermesLocalConfigFields({
   isCreate,
@@ -21,7 +21,7 @@ export function HermesLocalConfigFields({
 }: AdapterConfigFieldsProps) {
   if (hideInstructionsFile) return null;
   return (
-    <Field label="Agent instructions file" hint={instructionsFileHint}>
+    <Field label="代理说明文件" hint={instructionsFileHint}>
       <div className="flex items-center gap-2">
         <DraftInput
           value={

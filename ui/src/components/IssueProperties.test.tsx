@@ -378,7 +378,7 @@ describe("IssueProperties", () => {
     });
     await flush();
 
-    expect(container.textContent).toContain("Sub-issues");
+    expect(container.textContent).toContain("子任务");
     expect(container.textContent).toContain("Add sub-issue");
 
     const addButton = Array.from(container.querySelectorAll("button"))
@@ -450,7 +450,7 @@ describe("IssueProperties", () => {
     expect(blockerLink?.textContent).toContain("PAP-2");
     expect(blockerLink?.closest("button")).toBeNull();
     expect(container.textContent).toContain("Add blocker");
-    expect(container.querySelector('input[placeholder="Search issues..."]')).toBeNull();
+    expect(container.querySelector('input[placeholder="搜索任务..."]')).toBeNull();
 
     const addButton = Array.from(container.querySelectorAll("button"))
       .find((button) => button.textContent?.includes("Add blocker"));
@@ -461,7 +461,7 @@ describe("IssueProperties", () => {
     });
     await flush();
 
-    expect(container.querySelector('input[placeholder="Search issues..."]')).not.toBeNull();
+    expect(container.querySelector('input[placeholder="搜索任务..."]')).not.toBeNull();
 
     const candidateButton = Array.from(container.querySelectorAll("button"))
       .find((button) => button.textContent?.includes("PAP-3 New blocker"));
@@ -498,8 +498,8 @@ describe("IssueProperties", () => {
     expect(serviceLink).not.toBeNull();
     expect(serviceLink?.getAttribute("target")).toBe("_blank");
     expect(serviceLink?.className).toContain("text-emerald");
-    expect((container.textContent ?? "").indexOf("Service")).toBeLessThan(
-      (container.textContent ?? "").indexOf("Workspace"),
+    expect((container.textContent ?? "").indexOf("服务")).toBeLessThan(
+      (container.textContent ?? "").indexOf("工作区"),
     );
 
     act(() => root.unmount());
@@ -524,10 +524,10 @@ describe("IssueProperties", () => {
     await flush();
 
     const tasksLink = Array.from(container.querySelectorAll("a")).find(
-      (link) => link.textContent?.includes("View workspace tasks"),
+      (link) => link.textContent?.includes("查看工作区任务"),
     );
     const workspaceLink = Array.from(container.querySelectorAll("a")).find(
-      (link) => link.textContent?.trim() === "View workspace",
+      (link) => link.textContent?.trim() === "查看工作区",
     );
     expect(tasksLink).not.toBeUndefined();
     expect(tasksLink?.getAttribute("href")).toBe("/issues?workspace=workspace-1");
@@ -557,9 +557,9 @@ describe("IssueProperties", () => {
     await flush();
 
     expect(container.querySelector(`a[href="${serviceUrl}"]`)).toBeNull();
-    expect(container.textContent).not.toContain("View workspace tasks");
+    expect(container.textContent).not.toContain("查看工作区任务");
     expect(Array.from(container.querySelectorAll("a")).some(
-      (link) => link.textContent?.trim() === "View workspace",
+      (link) => link.textContent?.trim() === "查看工作区",
     )).toBe(false);
 
     act(() => root.unmount());
@@ -593,7 +593,7 @@ describe("IssueProperties", () => {
     await flush();
 
     expect(container.textContent).not.toContain("Task ids");
-    expect(container.textContent).toContain("Related Tasks");
+    expect(container.textContent).toContain("相关任务");
     expect(container.textContent).toContain("PAP-22");
 
     act(() => root.unmount());
@@ -680,7 +680,7 @@ describe("IssueProperties", () => {
     });
     await flush();
 
-    expect(container.textContent).not.toContain("Related Tasks");
+    expect(container.textContent).not.toContain("相关任务");
 
     act(() => root.unmount());
   });
@@ -697,17 +697,17 @@ describe("IssueProperties", () => {
     });
     await flush();
 
-    const addLabelButton = container.querySelector('button[aria-label="Add label"]');
+    const addLabelButton = container.querySelector('button[aria-label="添加标签"]');
     expect(addLabelButton).not.toBeNull();
-    expect(container.querySelector('input[placeholder="Search labels..."]')).toBeNull();
+    expect(container.querySelector('input[placeholder="搜索标签..."]')).toBeNull();
 
     await act(async () => {
       addLabelButton!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     await flush();
 
-    expect(container.querySelector('input[placeholder="Search labels..."]')).not.toBeNull();
-    expect(container.querySelector('button[title="Delete Bug"]')).toBeNull();
+    expect(container.querySelector('input[placeholder="搜索标签..."]')).not.toBeNull();
+    expect(container.querySelector('button[title="删除 Bug"]')).toBeNull();
 
     act(() => root.unmount());
   });
@@ -750,7 +750,7 @@ describe("IssueProperties", () => {
     });
     await flush();
 
-    const addLabelButton = container.querySelector('button[aria-label="Add label"]');
+    const addLabelButton = container.querySelector('button[aria-label="添加标签"]');
     expect(addLabelButton).not.toBeNull();
     await act(async () => {
       addLabelButton!.dispatchEvent(new MouseEvent("click", { bubbles: true }));

@@ -203,7 +203,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value=""
           onChange={() => {}}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
         />,
       );
     });
@@ -213,7 +213,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value="Loaded plan body"
           onChange={() => {}}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
         />,
       );
     });
@@ -236,7 +236,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value="Loaded plan body"
           onChange={handleChange}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
         />,
       );
     });
@@ -258,7 +258,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value={`Before\n\n<img width="10" height="10" alt="image" src="https://example.com/test.png" />\n\nAfter`}
           onChange={() => {}}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
         />,
       );
     });
@@ -283,7 +283,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value={'<section data-source="paste">\n## My take\n\n<p>Benchmark notes</p>\n</section>'}
           onChange={() => {}}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
         />,
       );
     });
@@ -307,7 +307,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value={'<script>fetch("/api/secrets")</script>\n<iframe src="https://example.com"></iframe>\n<p onclick="steal()">Plain text</p>'}
           onChange={() => {}}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
         />,
       );
     });
@@ -334,7 +334,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value="Affected versions: <= v0.3.1"
           onChange={handleChange}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
         />,
       );
     });
@@ -364,7 +364,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value="Affected versions: <= v0.3.1"
           onChange={handleChange}
-          placeholder="Add a description..."
+          placeholder="添加描述..."
         />,
       );
     });
@@ -392,7 +392,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value=""
           onChange={() => {}}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
           imageUploadHandler={async () => "https://example.com/image.png"}
         />,
       );
@@ -429,7 +429,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value=""
           onChange={() => {}}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
           imageUploadHandler={async () => "https://example.com/image.png"}
           fileDropTarget="parent"
         />,
@@ -462,7 +462,7 @@ describe("MarkdownEditor", () => {
         <MarkdownEditor
           value="![Screenshot](/api/attachments/image/content)"
           onChange={() => {}}
-          placeholder="Markdown body"
+          placeholder="Markdown 内容"
         />,
       );
     });

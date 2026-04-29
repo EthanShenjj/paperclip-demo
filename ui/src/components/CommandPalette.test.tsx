@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { I18nTestProvider } from "@/test/I18nTestProvider";
 import { CommandPalette } from "./CommandPalette";
 
 const companyState = vi.hoisted(() => ({
@@ -79,11 +80,11 @@ vi.mock("@/components/ui/command", () => ({
   }) => (
     <div>
       <input
-        aria-label="Command search"
+        aria-label="命令搜索"
         value={value}
         onChange={(event) => onValueChange(event.currentTarget.value)}
       />
-      <button type="button" aria-label="Set query" onClick={() => onValueChange("pull/3303")} />
+      <button type="button" aria-label="设置查询" onClick={() => onValueChange("pull/3303")} />
     </div>
   ),
   CommandItem: ({
@@ -132,9 +133,11 @@ function renderWithQueryClient(node: ReactNode, container: HTMLDivElement) {
 
   act(() => {
     root.render(
-      <QueryClientProvider client={queryClient}>
-        {node}
-      </QueryClientProvider>,
+      <I18nTestProvider>
+        <QueryClientProvider client={queryClient}>
+          {node}
+        </QueryClientProvider>
+      </I18nTestProvider>,
     );
   });
 
@@ -169,7 +172,7 @@ describe("CommandPalette", () => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }));
     });
 
-    const setQueryButton = container.querySelector('button[aria-label="Set query"]');
+    const setQueryButton = container.querySelector('button[aria-label="设置查询"]');
     expect(setQueryButton).not.toBeNull();
 
     act(() => {

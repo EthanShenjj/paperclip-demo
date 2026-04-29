@@ -86,7 +86,7 @@ function CopyableInline({ value, label, mono }: { value: string; label?: string;
         type="button"
         className="shrink-0 p-0.5 rounded hover:bg-accent/50 transition-colors text-muted-foreground hover:text-foreground opacity-0 group-hover/copy:opacity-100 focus:opacity-100"
         onClick={handleCopy}
-        title={copied ? "Copied!" : "Copy"}
+        title={copied ? "Copied!" : "复制"}
       >
         {copied ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3" />}
       </button>
@@ -100,7 +100,7 @@ function workspaceModeLabel(mode: string | null | undefined) {
     case "operator_branch": return "Operator branch";
     case "cloud_sandbox": return "Cloud sandbox";
     case "adapter_managed": return "Adapter managed";
-    default: return "Workspace";
+    default: return "工作区";
   }
 }
 

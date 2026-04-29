@@ -123,8 +123,8 @@ export function IssueChatLongThreadPerf() {
           </p>
         </div>
         <div className="grid min-w-[280px] grid-cols-2 gap-2">
-          <MetricTile label="Fixture rows" value={String(rowTarget)} testId="perf-fixture-row-target" />
-          <MetricTile label="Markdown rows" value={String(LONG_THREAD_MARKDOWN_COMMENT_COUNT)} testId="perf-fixture-markdown-rows" />
+          <MetricTile label="样例行数" value={String(rowTarget)} testId="perf-fixture-row-target" />
+          <MetricTile label="Markdown 行数" value={String(LONG_THREAD_MARKDOWN_COMMENT_COUNT)} testId="perf-fixture-markdown-rows" />
         </div>
       </div>
 
@@ -182,11 +182,11 @@ export function IssueChatLongThreadPerf() {
               <CardTitle className="text-base">Baseline metrics</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2">
-              <MetricTile label="Profiler commits" value={String(metrics.commitCount)} testId="perf-commit-count" />
-              <MetricTile label="Mount duration" value={formatMs(metrics.mountActualDuration)} testId="perf-mount-duration" />
-              <MetricTile label="Latest duration" value={formatMs(metrics.latestActualDuration)} testId="perf-latest-duration" />
-              <MetricTile label="Max duration" value={formatMs(metrics.maxActualDuration)} testId="perf-max-duration" />
-              <MetricTile label="Total duration" value={formatMs(metrics.totalActualDuration)} testId="perf-total-duration" />
+              <MetricTile label="分析器提交次数" value={String(metrics.commitCount)} testId="perf-commit-count" />
+              <MetricTile label="挂载耗时" value={formatMs(metrics.mountActualDuration)} testId="perf-mount-duration" />
+              <MetricTile label="最近耗时" value={formatMs(metrics.latestActualDuration)} testId="perf-latest-duration" />
+              <MetricTile label="最大耗时" value={formatMs(metrics.maxActualDuration)} testId="perf-max-duration" />
+              <MetricTile label="总耗时" value={formatMs(metrics.totalActualDuration)} testId="perf-total-duration" />
             </CardContent>
           </Card>
 

@@ -1,0 +1,12 @@
+{
+  "common.loading": "加载中…",
+  "common.loadingEllipsis": "加载中…",
+  "common.working": "处理中…",
+  "common.appName": "Paperclip",
+  "common.dateRange.mtd": "本月",
+  "common.dateRange.7d": "最近 7 天",
+  "common.dateRange.30d": "最近 30 天",
+  "common.dateRange.ytd": "本年至今",
+  "common.dateRange.all": "全部",
+  "common.dateRange.custom": "自定义"
+}

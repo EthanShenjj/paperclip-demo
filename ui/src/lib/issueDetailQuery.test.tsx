@@ -27,7 +27,7 @@ function makeIssue(overrides: Partial<Issue> = {}): Issue {
     projectWorkspaceId: null,
     goalId: null,
     parentId: null,
-    title: "Issue title",
+    title: "任务标题",
     description: null,
     status: "todo",
     priority: "medium",

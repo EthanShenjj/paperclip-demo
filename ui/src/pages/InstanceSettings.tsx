@@ -207,7 +207,7 @@ export function InstanceSettings() {
       {agents.length === 0 ? (
         <EmptyState
           icon={Clock3}
-          message="No scheduler heartbeats match the current criteria."
+          message="没有符合当前筛选条件的调度器心跳。"
         />
       ) : (
         <div className="space-y-4">
@@ -255,7 +255,7 @@ export function InstanceSettings() {
                           <Link
                             to={buildAgentHref(agent)}
                             className="text-muted-foreground hover:text-foreground"
-                            title="Full agent config"
+                            title="完整代理配置"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </Link>

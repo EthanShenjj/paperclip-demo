@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { I18nTestProvider } from "@/test/I18nTestProvider";
 import { Sidebar } from "./Sidebar";
 
 const mockHeartbeatsApi = vi.hoisted(() => ({
@@ -116,14 +117,16 @@ describe("Sidebar", () => {
 
     await act(async () => {
       root.render(
-        <QueryClientProvider client={queryClient}>
-          <Sidebar />
-        </QueryClientProvider>,
+        <I18nTestProvider>
+          <QueryClientProvider client={queryClient}>
+            <Sidebar />
+          </QueryClientProvider>
+        </I18nTestProvider>,
       );
     });
     await flushReact();
 
-    expect(container.textContent).not.toContain("Workspaces");
+    expect(container.textContent).not.toContain("工作区");
 
     await act(async () => {
       root.unmount();
@@ -139,14 +142,16 @@ describe("Sidebar", () => {
 
     await act(async () => {
       root.render(
-        <QueryClientProvider client={queryClient}>
-          <Sidebar />
-        </QueryClientProvider>,
+        <I18nTestProvider>
+          <QueryClientProvider client={queryClient}>
+            <Sidebar />
+          </QueryClientProvider>
+        </I18nTestProvider>,
       );
     });
     await flushReact();
 
-    const link = [...container.querySelectorAll("a")].find((anchor) => anchor.textContent === "Workspaces");
+    const link = [...container.querySelectorAll("a")].find((anchor) => anchor.textContent === "工作区");
     expect(link?.getAttribute("href")).toBe("/workspaces");
 
     await act(async () => {

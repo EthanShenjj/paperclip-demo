@@ -185,8 +185,8 @@ export function DesignGuide() {
     "This is an editable description. Click to edit it — the textarea auto-sizes to fit the content without layout shift."
   );
   const [filters, setFilters] = useState<FilterValue[]>([
-    { key: "status", label: "Status", value: "Active" },
-    { key: "priority", label: "Priority", value: "High" },
+    { key: "status", label: "状态", value: "Active" },
+    { key: "priority", label: "优先级", value: "High" },
   ]);
 
   return (
@@ -210,7 +210,7 @@ export function DesignGuide() {
           <SubSection title="UI primitives">
             <div className="flex flex-wrap gap-2">
               {[
-                "avatar", "badge", "breadcrumb", "button", "card", "checkbox", "collapsible",
+                "avatar", "badge", "面包屑", "button", "card", "checkbox", "collapsible",
                 "command", "dialog", "dropdown-menu", "input", "label", "popover", "scroll-area",
                 "select", "separator", "sheet", "skeleton", "tabs", "textarea", "tooltip",
               ].map((name) => (
@@ -542,7 +542,7 @@ export function DesignGuide() {
                   onSave={setInlineDesc}
                   as="p"
                   className="text-sm text-muted-foreground"
-                  placeholder="Add a description..."
+                  placeholder="添加描述..."
                   multiline
                 />
               </div>
@@ -726,7 +726,7 @@ export function DesignGuide() {
                 </CommandItem>
               </CommandGroup>
               <CommandSeparator />
-              <CommandGroup heading="Actions">
+              <CommandGroup heading="操作">
                 <CommandItem>
                   <CommandIcon className="h-4 w-4" />
                   Open command palette
@@ -913,8 +913,8 @@ export function DesignGuide() {
             size="sm"
             onClick={() =>
               setFilters([
-                { key: "status", label: "Status", value: "Active" },
-                { key: "priority", label: "Priority", value: "High" },
+                { key: "status", label: "状态", value: "Active" },
+                { key: "priority", label: "优先级", value: "High" },
               ])
             }
           >
@@ -1204,7 +1204,7 @@ export function DesignGuide() {
             </div>
           </div>
           <div className="space-y-2">
-            <Textarea placeholder="Leave a comment..." rows={3} />
+            <Textarea placeholder="留下评论..." rows={3} />
             <Button size="sm">Comment</Button>
           </div>
         </div>
@@ -1294,7 +1294,7 @@ export function DesignGuide() {
             ["ListTodo", ListTodo],
             ["CircleDot", CircleDot],
             ["Hexagon", Hexagon],
-            ["Target", Target],
+            ["目标", Target],
             ["LayoutDashboard", LayoutDashboard],
             ["Bot", Bot],
             ["DollarSign", DollarSign],

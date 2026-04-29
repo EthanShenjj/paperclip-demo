@@ -21,7 +21,7 @@ vi.mock("./MarkdownEditor", () => ({
     placeholder?: string;
   }) => (
     <textarea
-      aria-label="Comment editor"
+      aria-label="评论编辑器"
       value={value}
       placeholder={placeholder}
       onChange={(event) => onChange(event.target.value)}
@@ -170,7 +170,7 @@ describe("CommentThread", () => {
     });
 
     expect(container.textContent).toContain("Workspace is closed.");
-    expect(container.querySelector('textarea[aria-label="Comment editor"]')).toBeNull();
+    expect(container.querySelector('textarea[aria-label="评论编辑器"]')).toBeNull();
     expect(container.textContent).not.toContain("Comment");
 
     act(() => {
@@ -237,7 +237,7 @@ describe("CommentThread", () => {
 
     expect(container.textContent).not.toContain("Re-open");
 
-    const editor = container.querySelector('textarea[aria-label="Comment editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="评论编辑器"]') as HTMLTextAreaElement | null;
     const submitButton = Array.from(container.querySelectorAll("button")).find(
       (element) => element.textContent === "Comment",
     ) as HTMLButtonElement | undefined;
@@ -359,12 +359,12 @@ describe("CommentThread", () => {
     });
 
     const copyButton = Array.from(container.querySelectorAll("button")).find(
-      (element) => element.getAttribute("aria-label") === "Copy comment as markdown",
+      (element) => element.getAttribute("aria-label") === "复制评论为 Markdown",
     ) as HTMLButtonElement | undefined;
 
     expect(copyButton).toBeDefined();
     expect(copyButton?.className).toContain("min-h-8");
-    expect(copyButton?.textContent).toContain("Copy");
+    expect(copyButton?.textContent).toContain("复制");
 
     Object.defineProperty(window, "isSecureContext", {
       value: false,
@@ -383,7 +383,7 @@ describe("CommentThread", () => {
       vi.advanceTimersByTime(1500);
     });
 
-    expect(copyButton?.textContent).toContain("Copy");
+    expect(copyButton?.textContent).toContain("复制");
 
     act(() => {
       root.unmount();

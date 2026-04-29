@@ -150,18 +150,18 @@ export function parseFrontmatter(content: string): { data: FrontmatterData; body
 }
 
 export const FRONTMATTER_FIELD_LABELS: Record<string, string> = {
-  name: "Name",
-  title: "Title",
+  name: "名称",
+  title: "标题",
   kind: "Kind",
-  reportsTo: "Reports to",
+  reportsTo: "汇报对象",
   skills: "Skills",
-  status: "Status",
-  description: "Description",
-  priority: "Priority",
-  assignee: "Assignee",
-  project: "Project",
+  status: "状态",
+  description: "描述",
+  priority: "优先级",
+  assignee: "负责人",
+  project: "项目",
   recurring: "Recurring",
-  targetDate: "Target date",
+  targetDate: "目标日期",
 };
 
 // ── File tree component ───────────────────────────────────────────────

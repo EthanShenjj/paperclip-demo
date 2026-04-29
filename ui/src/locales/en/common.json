@@ -1,0 +1,12 @@
+{
+  "common.loading": "Loading...",
+  "common.loadingEllipsis": "Loading…",
+  "common.working": "Working…",
+  "common.appName": "Paperclip",
+  "common.dateRange.mtd": "Month to Date",
+  "common.dateRange.7d": "Last 7 Days",
+  "common.dateRange.30d": "Last 30 Days",
+  "common.dateRange.ytd": "Year to Date",
+  "common.dateRange.all": "All Time",
+  "common.dateRange.custom": "Custom"
+}

@@ -51,12 +51,12 @@ describe("IssueRelatedWorkPanel", () => {
       />,
     );
 
-    expect(html).toContain("References");
-    expect(html).toContain("Referenced by");
+    expect(html).toContain("引用");
+    expect(html).toContain("被引用");
     expect(html).toContain("PAP-22");
     expect(html).toContain("PAP-33");
-    expect(html).toContain('aria-label="Issue PAP-22: Downstream task"');
-    expect(html).toContain('aria-label="Issue PAP-33: Upstream task"');
+    expect(html).toContain('aria-label="任务 PAP-22: 下游任务"');
+    expect(html).toContain('aria-label="任务 PAP-33: 上游任务"');
     expect(html).toContain("plan");
     expect(html).toContain("comment");
   });

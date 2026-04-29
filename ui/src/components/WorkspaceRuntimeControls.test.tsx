@@ -287,7 +287,7 @@ describe("WorkspaceRuntimeControls", () => {
 
     const buttons = Array.from(container.querySelectorAll("button")).map((button) => button.textContent?.trim());
     expect(buttons).toEqual(["Stop", "Restart", "Run"]);
-    expect(container.textContent).toContain("Services");
+    expect(container.textContent).toContain("服务");
     expect(container.textContent).toContain("Jobs");
 
     act(() => root.unmount());
@@ -440,7 +440,7 @@ describe("WorkspaceRuntimeControls", () => {
       );
     });
 
-    expect(container.textContent).toContain("Services");
+    expect(container.textContent).toContain("服务");
     expect(container.textContent).toContain("Add runtime settings first.");
     expect(Array.from(container.querySelectorAll("button")).map((button) => button.textContent?.trim())).toEqual(["Start"]);
 

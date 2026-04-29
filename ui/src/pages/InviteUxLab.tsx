@@ -40,7 +40,7 @@ const inviteRoleOptions = [
   },
   {
     value: "owner",
-    label: "Owner",
+    label: "负责人",
     description: "Full company access, including membership and permission management.",
     gets: "Everything in Admin, plus managing members and permission grants.",
   },

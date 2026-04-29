@@ -297,7 +297,7 @@ const IssueTitleTextarea = memo(function IssueTitleTextarea({
   return (
     <textarea
       className="w-full text-lg font-semibold bg-transparent outline-none resize-none overflow-hidden placeholder:text-muted-foreground/50"
-      placeholder="Issue title"
+      placeholder="任务标题"
       rows={1}
       value={draftValue}
       onChange={(e) => {
@@ -365,7 +365,7 @@ const IssueDescriptionEditor = memo(function IssueDescriptionEditor({
         setDraftValue(nextValue);
         onChange(nextValue);
       }}
-      placeholder="Add description..."
+      placeholder="添加描述..."
       bordered={false}
       mentions={mentions}
       contentClassName={cn("text-sm text-muted-foreground pb-12", expanded ? "min-h-[220px]" : "min-h-[120px]")}
@@ -1234,10 +1234,10 @@ export function NewIssueDialog() {
                 value={assigneeValue}
                 options={assigneeOptions}
                 recentOptionIds={recentAssigneeOptionIds}
-                placeholder="Assignee"
+                placeholder="负责人"
                 disablePortal
                 noneLabel="No assignee"
-                searchPlaceholder="Search assignees..."
+                searchPlaceholder="搜索负责人..."
                 emptyMessage="No assignees found."
                 onChange={(value) => {
                   const nextAssignee = parseAssigneeValue(value);
@@ -1286,10 +1286,10 @@ export function NewIssueDialog() {
                 value={projectId}
                 options={projectOptions}
                 recentOptionIds={recentProjectIds}
-                placeholder="Project"
+                placeholder="项目"
                 disablePortal
                 noneLabel="No project"
-                searchPlaceholder="Search projects..."
+                searchPlaceholder="搜索项目..."
                 emptyMessage="No projects found."
                 onChange={handleProjectChange}
                 onConfirm={() => {
@@ -1329,7 +1329,7 @@ export function NewIssueDialog() {
                   <button
                     type="button"
                     className="inline-flex items-center justify-center rounded-md p-1 text-muted-foreground hover:bg-accent/50 transition-colors"
-                    title="Add reviewer or approver"
+                    title="添加评审人或审批人"
                   >
                     <MoreHorizontal className="h-4 w-4" />
                   </button>
@@ -1376,7 +1376,7 @@ export function NewIssueDialog() {
                 value={reviewerValue}
                 options={assigneeOptions}
                 recentOptionIds={recentAssigneeOptionIds}
-                placeholder="Reviewer"
+                placeholder="评审人"
                 disablePortal
                 noneLabel="No reviewer"
                 searchPlaceholder="Search reviewers..."
@@ -1421,7 +1421,7 @@ export function NewIssueDialog() {
                 value={approverValue}
                 options={assigneeOptions}
                 recentOptionIds={recentAssigneeOptionIds}
-                placeholder="Approver"
+                placeholder="审批人"
                 disablePortal
                 noneLabel="No approver"
                 searchPlaceholder="Search approvers..."
@@ -1543,10 +1543,10 @@ export function NewIssueDialog() {
                   <InlineEntitySelector
                     value={assigneeModelOverride}
                     options={modelOverrideOptions}
-                    placeholder="Default model"
+                    placeholder="默认模型"
                     disablePortal
-                    noneLabel="Default model"
-                    searchPlaceholder="Search models..."
+                    noneLabel="默认模型"
+                    searchPlaceholder="搜索模型..."
                     emptyMessage="No models found."
                     onChange={setAssigneeModelOverride}
                   />
@@ -1633,7 +1633,7 @@ export function NewIssueDialog() {
                           className="shrink-0 text-muted-foreground"
                           onClick={() => removeStagedFile(file.id)}
                           disabled={createIssue.isPending}
-                          title="Remove document"
+                          title="移除文档"
                         >
                           <X className="h-3.5 w-3.5" />
                         </Button>
@@ -1664,7 +1664,7 @@ export function NewIssueDialog() {
                           className="shrink-0 text-muted-foreground"
                           onClick={() => removeStagedFile(file.id)}
                           disabled={createIssue.isPending}
-                          title="Remove attachment"
+                          title="移除附件"
                         >
                           <X className="h-3.5 w-3.5" />
                         </Button>

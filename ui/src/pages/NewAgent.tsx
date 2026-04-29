@@ -97,15 +97,15 @@ export function NewAgent() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Agents", href: "/agents" },
+      { label: "代理", href: "/agents" },
       { label: "New Agent" },
     ]);
   }, [setBreadcrumbs]);
 
   useEffect(() => {
     if (isFirstAgent) {
-      if (!name) setName("CEO");
-      if (!title) setTitle("CEO");
+      if (!name) setName("首席执行官");
+      if (!title) setTitle("首席执行官");
     }
   }, [isFirstAgent]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -206,7 +206,7 @@ export function NewAgent() {
         <div className="px-4 pt-4 pb-2">
           <input
             className="w-full text-lg font-semibold bg-transparent outline-none placeholder:text-muted-foreground/50"
-            placeholder="Agent name"
+            placeholder="代理名称"
             value={name}
             onChange={(e) => setName(e.target.value)}
             autoFocus
@@ -217,7 +217,7 @@ export function NewAgent() {
         <div className="px-4 pb-2">
           <input
             className="w-full bg-transparent outline-none text-sm text-muted-foreground placeholder:text-muted-foreground/40"
-            placeholder="Title (e.g. VP of Engineering)"
+            placeholder="职位（例如：工程副总裁）"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />

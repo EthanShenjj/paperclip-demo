@@ -21,6 +21,7 @@ import { StatusIcon } from "./StatusIcon";
 import { PriorityIcon } from "./PriorityIcon";
 import { Identity } from "./Identity";
 import type { Issue } from "@paperclipai/shared";
+import { useTranslation } from "react-i18next";
 
 const boardStatuses = [
   "backlog",
@@ -32,9 +33,15 @@ const boardStatuses = [
   "cancelled",
 ];
 
-function statusLabel(status: string): string {
-  return status.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-}
+const statusKeyMap: Record<string, string> = {
+  backlog: "pages.issues.status.backlog",
+  todo: "pages.issues.status.todo",
+  in_progress: "pages.issues.status.inProgress",
+  in_review: "pages.issues.status.inReview",
+  blocked: "pages.issues.status.blocked",
+  done: "pages.issues.status.done",
+  cancelled: "pages.issues.status.cancelled",
+};
 
 interface Agent {
   id: string;
@@ -61,6 +68,7 @@ function KanbanColumn({
   agents?: Agent[];
   liveIssueIds?: Set<string>;
 }) {
+  const { t } = useTranslation();
   const { setNodeRef, isOver } = useDroppable({ id: status });
 
   const isEmpty = issues.length === 0;
@@ -72,7 +80,7 @@ function KanbanColumn({
         {(!isEmpty || isOver) && (
           <>
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {statusLabel(status)}
+              {t(statusKeyMap[status] ?? "pages.issues.status.todo")}
             </span>
             <span className="text-xs text-muted-foreground/60 ml-auto tabular-nums">
               {issues.length}

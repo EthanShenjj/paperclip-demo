@@ -171,7 +171,7 @@ describe("FailedRunInboxRow", () => {
         <FailedRunInboxRow
           run={run}
           issueById={new Map()}
-          agentName="Agent"
+          agentName="代理"
           issueLinkState={null}
           onDismiss={() => {}}
           onRetry={() => {}}

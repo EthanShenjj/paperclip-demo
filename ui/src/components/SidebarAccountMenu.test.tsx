@@ -4,6 +4,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { I18nTestProvider } from "@/test/I18nTestProvider";
 import { SidebarAccountMenu } from "./SidebarAccountMenu";
 
 const mockAuthApi = vi.hoisted(() => ({
@@ -82,13 +83,15 @@ describe("SidebarAccountMenu", () => {
 
     await act(async () => {
       root.render(
-        <QueryClientProvider client={queryClient}>
-          <SidebarAccountMenu
-            deploymentMode="authenticated"
-            instanceSettingsTarget="/instance/settings/general"
-            version="1.2.3"
-          />
-        </QueryClientProvider>,
+        <I18nTestProvider>
+          <QueryClientProvider client={queryClient}>
+            <SidebarAccountMenu
+              deploymentMode="authenticated"
+              instanceSettingsTarget="/instance/settings/general"
+              version="1.2.3"
+            />
+          </QueryClientProvider>
+        </I18nTestProvider>,
       );
     });
     await flushReact();
@@ -97,7 +100,7 @@ describe("SidebarAccountMenu", () => {
     expect(container.textContent).toContain("Jane Example");
     expect(container.textContent).not.toContain("jane@example.com");
 
-    const trigger = container.querySelector('button[aria-label="Open account menu"]');
+    const trigger = container.querySelector('button[aria-label="打开账户菜单"]');
     expect(trigger).not.toBeNull();
 
     await act(async () => {
@@ -105,8 +108,8 @@ describe("SidebarAccountMenu", () => {
     });
     await flushReact();
 
-    expect(document.body.textContent).toContain("Edit profile");
-    expect(document.body.textContent).toContain("Documentation");
+    expect(document.body.textContent).toContain("编辑资料");
+    expect(document.body.textContent).toContain("文档");
     expect(document.body.textContent).toContain("Paperclip v1.2.3");
     expect(document.body.textContent).toContain("jane@example.com");
 

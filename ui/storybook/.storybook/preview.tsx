@@ -22,7 +22,8 @@ import {
   storybookProjects,
   storybookSidebarBadges,
 } from "../fixtures/paperclipData";
-import "@mdxeditor/editor/style.css";
+import { I18nextProvider } from "react-i18next";
+import { i18n } from "@/i18n/config";
 import "./tailwind-entry.css";
 import "./styles.css";
 
@@ -181,25 +182,27 @@ function StorybookProviders({
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <MemoryRouter initialEntries={["/PAP/storybook"]}>
-          <CompanyProvider>
-            <EditorAutocompleteProvider>
-              <ToastProvider>
-                <TooltipProvider>
-                  <BreadcrumbProvider>
-                    <SidebarProvider>
-                      <PanelProvider>
-                        <DialogProvider>{children}</DialogProvider>
-                      </PanelProvider>
-                    </SidebarProvider>
-                  </BreadcrumbProvider>
-                </TooltipProvider>
-              </ToastProvider>
-            </EditorAutocompleteProvider>
-          </CompanyProvider>
-        </MemoryRouter>
-      </ThemeProvider>
+      <I18nextProvider i18n={i18n}>
+        <ThemeProvider>
+          <MemoryRouter initialEntries={["/PAP/storybook"]}>
+            <CompanyProvider>
+              <EditorAutocompleteProvider>
+                <ToastProvider>
+                  <TooltipProvider>
+                    <BreadcrumbProvider>
+                      <SidebarProvider>
+                        <PanelProvider>
+                          <DialogProvider>{children}</DialogProvider>
+                        </PanelProvider>
+                      </SidebarProvider>
+                    </BreadcrumbProvider>
+                  </TooltipProvider>
+                </ToastProvider>
+              </EditorAutocompleteProvider>
+            </CompanyProvider>
+          </MemoryRouter>
+        </ThemeProvider>
+      </I18nextProvider>
     </QueryClientProvider>
   );
 }

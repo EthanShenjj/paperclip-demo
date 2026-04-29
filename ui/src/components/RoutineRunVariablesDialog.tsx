@@ -297,7 +297,7 @@ export function RoutineRunVariablesDialog({
                 value={selection.assigneeAgentId}
                 options={assigneeOptions}
                 recentOptionIds={recentAssigneeIds}
-                placeholder="Agent"
+                placeholder="代理"
                 noneLabel="Select an agent"
                 searchPlaceholder="Search agents..."
                 emptyMessage="No agents found."
@@ -339,9 +339,9 @@ export function RoutineRunVariablesDialog({
                 value={selection.projectId}
                 options={projectOptions}
                 recentOptionIds={recentProjectIds}
-                placeholder="Project"
+                placeholder="项目"
                 noneLabel="No project"
-                searchPlaceholder="Search projects..."
+                searchPlaceholder="搜索项目..."
                 emptyMessage="No projects found."
                 disablePortal
                 openOnFocus={false}
@@ -427,7 +427,7 @@ export function RoutineRunVariablesDialog({
                   }))}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Choose a value" />
+                    <SelectValue placeholder="选择一个值" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="__unset__">No value</SelectItem>

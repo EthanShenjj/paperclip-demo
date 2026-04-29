@@ -110,7 +110,7 @@ vi.mock("./MarkdownEditor", () => ({
 
     return (
       <textarea
-        aria-label="Issue chat editor"
+        aria-label="任务聊天编辑器"
         data-class-name={className}
         data-content-class-name={contentClassName}
         data-file-drop-target={fileDropTarget}
@@ -333,7 +333,7 @@ describe("IssueChatThread", () => {
       );
     });
 
-    expect(container.textContent).toContain("Jump to latest");
+    expect(container.textContent).toContain("跳转到最新");
     expect(container.textContent).not.toContain("Chat (");
 
     const viewport = container.querySelector('[data-testid="thread-viewport"]') as HTMLDivElement | null;
@@ -523,7 +523,7 @@ describe("IssueChatThread", () => {
     });
 
     const jump = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent === "Jump to latest",
+      (button) => button.textContent === "跳转到最新",
     ) as HTMLButtonElement | undefined;
     expect(jump).toBeDefined();
 
@@ -580,7 +580,7 @@ describe("IssueChatThread", () => {
     });
 
     const jump = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent === "Jump to latest",
+      (button) => button.textContent === "跳转到最新",
     ) as HTMLButtonElement | undefined;
     expect(jump).toBeDefined();
 
@@ -684,7 +684,7 @@ describe("IssueChatThread", () => {
     elementScrollToMock.mockClear();
 
     const jump = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent === "Jump to latest",
+      (button) => button.textContent === "跳转到最新",
     ) as HTMLButtonElement | undefined;
     expect(jump).toBeDefined();
 
@@ -742,7 +742,7 @@ describe("IssueChatThread", () => {
     });
 
     const jump = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent === "Jump to latest",
+      (button) => button.textContent === "跳转到最新",
     ) as HTMLButtonElement | undefined;
     expect(jump).toBeDefined();
 
@@ -1181,7 +1181,7 @@ describe("IssueChatThread", () => {
     });
 
     expect(container.textContent).toContain("No run output captured.");
-    expect(container.textContent).not.toContain("Jump to latest");
+    expect(container.textContent).not.toContain("跳转到最新");
 
     const viewport = container.querySelector('[data-testid="thread-viewport"]') as HTMLDivElement | null;
     expect(viewport?.className).toContain("space-y-3");
@@ -1272,7 +1272,7 @@ describe("IssueChatThread", () => {
       );
     });
 
-    const childCheckbox = container.querySelector('[aria-label="Include Child task"]');
+    const childCheckbox = container.querySelector('[aria-label="包含子任务"]');
     expect(childCheckbox).toBeTruthy();
 
     await act(async () => {
@@ -1517,9 +1517,9 @@ describe("IssueChatThread", () => {
       );
     });
 
-    const editor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     expect(editor).not.toBeNull();
-    expect(editor?.placeholder).toBe("Reply");
+    expect(editor?.placeholder).toBe("回复");
 
     act(() => {
       const valueSetter = Object.getOwnPropertyDescriptor(
@@ -1557,7 +1557,7 @@ describe("IssueChatThread", () => {
       );
     });
 
-    const restoredEditor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const restoredEditor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     expect(restoredEditor?.value).toBe("Draft survives refresh");
 
     act(() => {
@@ -1595,7 +1595,7 @@ describe("IssueChatThread", () => {
     expect(composer?.className).not.toContain("rounded-lg");
     expect(composer?.className).toContain("p-[15px]");
 
-    const editor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     expect(editor?.dataset.contentClassName).toContain("max-h-[28dvh]");
     expect(editor?.dataset.contentClassName).toContain("overflow-y-auto");
     expect(editor?.dataset.contentClassName).not.toContain("min-h-[72px]");
@@ -1724,7 +1724,7 @@ describe("IssueChatThread", () => {
     });
 
     const composer = container.querySelector('[data-testid="issue-chat-composer"]') as HTMLDivElement | null;
-    const editor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     expect(composer).not.toBeNull();
     expect(editor).not.toBeNull();
 
@@ -1784,7 +1784,7 @@ describe("IssueChatThread", () => {
       );
     });
 
-    const editor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     const file = new File(["report body"], "report.pdf", { type: "application/pdf" });
 
     await act(async () => {
@@ -1888,7 +1888,7 @@ describe("IssueChatThread", () => {
 
     expect(container.textContent).not.toContain("Re-open");
 
-    const editor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     const submitButton = Array.from(container.querySelectorAll("button")).find(
       (element) => element.textContent === "Send",
     ) as HTMLButtonElement | undefined;
@@ -1952,7 +1952,7 @@ describe("IssueChatThread", () => {
       );
     });
 
-    const editor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     const submitButton = Array.from(container.querySelectorAll("button")).find(
       (element) => element.textContent === "Send",
     ) as HTMLButtonElement | undefined;
@@ -2019,7 +2019,7 @@ describe("IssueChatThread", () => {
       );
     });
 
-    const editor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     const submitButton = Array.from(container.querySelectorAll("button")).find(
       (element) => element.textContent === "Send",
     ) as HTMLButtonElement | undefined;
@@ -2121,7 +2121,7 @@ describe("IssueChatThread", () => {
       );
     });
 
-    const editor = container.querySelector('textarea[aria-label="Issue chat editor"]') as HTMLTextAreaElement | null;
+    const editor = container.querySelector('textarea[aria-label="任务聊天编辑器"]') as HTMLTextAreaElement | null;
     expect(editor).not.toBeNull();
 
     act(() => {

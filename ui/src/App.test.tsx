@@ -98,7 +98,7 @@ describe("CloudAccessGate", () => {
     await flushReact();
     await flushReact();
 
-    expect(container.textContent).toContain("No company access");
+    expect(container.textContent).toContain("无公司访问权限");
     expect(container.textContent).not.toContain("Outlet content");
 
     await act(async () => {
@@ -137,7 +137,7 @@ describe("CloudAccessGate", () => {
     await flushReact();
 
     expect(container.textContent).toContain("Outlet content");
-    expect(container.textContent).not.toContain("No company access");
+    expect(container.textContent).not.toContain("无公司访问权限");
 
     await act(async () => {
       root.unmount();

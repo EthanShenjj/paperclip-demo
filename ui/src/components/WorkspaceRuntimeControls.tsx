@@ -414,7 +414,7 @@ export function WorkspaceRuntimeControls({
       </div>
 
       <CommandSection
-        title="Services"
+        title="服务"
         description="Long-running commands that Paperclip can supervise for this workspace."
         items={resolvedSections.services}
         emptyMessage={resolvedServiceEmptyMessage}
@@ -426,7 +426,7 @@ export function WorkspaceRuntimeControls({
       />
 
       <CommandSection
-        title="Jobs"
+        title="作业"
         description="One-shot commands that run now and exit when they finish."
         items={resolvedSections.jobs}
         emptyMessage={jobEmptyMessage}
@@ -438,7 +438,7 @@ export function WorkspaceRuntimeControls({
 
       {resolvedSections.otherServices.length > 0 ? (
         <CommandSection
-          title="Untracked services"
+          title="未跟踪服务"
           description="Running services that no longer match the current workspace command config."
           items={resolvedSections.otherServices}
           emptyMessage=""

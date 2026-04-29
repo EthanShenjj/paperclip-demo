@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { Agent } from "@paperclipai/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { I18nTestProvider } from "@/test/I18nTestProvider";
 import { SidebarAgents } from "./SidebarAgents";
 
 const mockAgentsApi = vi.hoisted(() => ({
@@ -134,7 +135,7 @@ async function flushReact() {
   });
 }
 
-async function openAgentMenu(label = "Open actions for Alpha") {
+async function openAgentMenu(label = "打开 Alpha 的操作") {
   const trigger = document.body.querySelector(`button[aria-label="${label}"]`);
   expect(trigger).not.toBeNull();
 
@@ -186,21 +187,23 @@ describe("SidebarAgents", () => {
 
     await act(async () => {
       currentRoot.render(
-        <QueryClientProvider client={queryClient}>
-          <SidebarAgents />
-        </QueryClientProvider>,
+        <I18nTestProvider>
+          <QueryClientProvider client={queryClient}>
+            <SidebarAgents />
+          </QueryClientProvider>
+        </I18nTestProvider>,
       );
     });
     await flushReact();
     await openAgentMenu();
 
     const editLink = Array.from(document.body.querySelectorAll("a"))
-      .find((element) => element.textContent?.includes("Edit agent"));
+      .find((element) => element.textContent?.includes("编辑代理"));
     expect(editLink?.getAttribute("href")).toBe("/agents/alpha/configuration");
-    expect(document.body.textContent).toContain("Pause agent");
+    expect(document.body.textContent).toContain("暂停代理");
 
     const pauseItem = Array.from(document.body.querySelectorAll('[data-slot="dropdown-menu-item"]'))
-      .find((element) => element.textContent?.includes("Pause agent"));
+      .find((element) => element.textContent?.includes("暂停代理"));
     expect(pauseItem).toBeTruthy();
 
     await act(async () => {
@@ -209,7 +212,7 @@ describe("SidebarAgents", () => {
     await flushReact();
 
     expect(mockAgentsApi.pause).toHaveBeenCalledWith("agent-1", "company-1");
-    expect(mockPushToast).toHaveBeenCalledWith(expect.objectContaining({ title: "Agent paused" }));
+    expect(mockPushToast).toHaveBeenCalledWith(expect.objectContaining({ title: "代理已暂停" }));
   });
 
   it("shows resume for paused sidebar agents", async () => {
@@ -221,16 +224,18 @@ describe("SidebarAgents", () => {
 
     await act(async () => {
       currentRoot.render(
-        <QueryClientProvider client={queryClient}>
-          <SidebarAgents />
-        </QueryClientProvider>,
+        <I18nTestProvider>
+          <QueryClientProvider client={queryClient}>
+            <SidebarAgents />
+          </QueryClientProvider>
+        </I18nTestProvider>,
       );
     });
     await flushReact();
     await openAgentMenu();
 
     const resumeItem = Array.from(document.body.querySelectorAll('[data-slot="dropdown-menu-item"]'))
-      .find((element) => element.textContent?.includes("Resume agent"));
+      .find((element) => element.textContent?.includes("恢复代理"));
     expect(resumeItem).toBeTruthy();
 
     await act(async () => {
@@ -239,7 +244,7 @@ describe("SidebarAgents", () => {
     await flushReact();
 
     expect(mockAgentsApi.resume).toHaveBeenCalledWith("agent-1", "company-1");
-    expect(mockPushToast).toHaveBeenCalledWith(expect.objectContaining({ title: "Agent resumed" }));
+    expect(mockPushToast).toHaveBeenCalledWith(expect.objectContaining({ title: "代理已恢复" }));
   });
 
   it("only shows updating state for the agent currently being changed", async () => {
@@ -253,30 +258,32 @@ describe("SidebarAgents", () => {
 
     await act(async () => {
       currentRoot.render(
-        <QueryClientProvider client={queryClient}>
-          <SidebarAgents />
-        </QueryClientProvider>,
+        <I18nTestProvider>
+          <QueryClientProvider client={queryClient}>
+            <SidebarAgents />
+          </QueryClientProvider>
+        </I18nTestProvider>,
       );
     });
     await flushReact();
     await openAgentMenu();
 
     const pauseItem = Array.from(document.body.querySelectorAll('[data-slot="dropdown-menu-item"]'))
-      .find((element) => element.textContent?.includes("Pause agent"));
+      .find((element) => element.textContent?.includes("暂停代理"));
     expect(pauseItem).toBeTruthy();
 
     await act(async () => {
       pauseItem?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     await flushReact();
-    await openAgentMenu("Open actions for Beta");
+    await openAgentMenu("打开 Beta 的操作");
 
     const betaPauseItem = Array.from(
       document.body.querySelectorAll('[data-slot="dropdown-menu-item"]'),
     )
-      .find((element) => element.textContent?.includes("Pause agent"));
+      .find((element) => element.textContent?.includes("暂停代理"));
     expect(betaPauseItem).toBeTruthy();
-    expect(document.body.textContent).not.toContain("Updating...");
+    expect(document.body.textContent).not.toContain("正在更新…");
   });
 
   it("does not offer sidebar resume for budget-paused agents", async () => {
@@ -292,9 +299,11 @@ describe("SidebarAgents", () => {
 
     await act(async () => {
       currentRoot.render(
-        <QueryClientProvider client={queryClient}>
-          <SidebarAgents />
-        </QueryClientProvider>,
+        <I18nTestProvider>
+          <QueryClientProvider client={queryClient}>
+            <SidebarAgents />
+          </QueryClientProvider>
+        </I18nTestProvider>,
       );
     });
     await flushReact();
@@ -303,7 +312,7 @@ describe("SidebarAgents", () => {
     const budgetPausedItem = Array.from(
       document.body.querySelectorAll('[data-slot="dropdown-menu-item"]'),
     )
-      .find((element) => element.textContent?.includes("Budget paused"));
+      .find((element) => element.textContent?.includes("因预算已暂停"));
     expect(budgetPausedItem).toBeTruthy();
 
     await act(async () => {

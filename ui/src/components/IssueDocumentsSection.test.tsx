@@ -571,7 +571,7 @@ describe("IssueDocumentsSection", () => {
     await flush();
 
     expect(container.textContent).toContain("Loaded plan body");
-    expect(container.textContent).not.toContain("Markdown body");
+    expect(container.textContent).not.toContain("Markdown 内容");
 
     await act(async () => {
       root.unmount();
