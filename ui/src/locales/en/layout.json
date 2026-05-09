@@ -4,6 +4,7 @@
   "layout.sidebar.inbox": "Inbox",
   "layout.sidebar.sectionWork": "Work",
   "layout.sidebar.issues": "Issues",
+  "layout.sidebar.issueFallback": "Issue",
   "layout.sidebar.routines": "Routines",
   "layout.sidebar.goals": "Goals",
   "layout.sidebar.workspaces": "Workspaces",

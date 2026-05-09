@@ -88,15 +88,6 @@ function findIssuesScrollContainer(element: HTMLElement | null): HTMLElement | n
   return null;
 }
 const boardIssueStatuses = ISSUE_STATUSES;
-const issueStatusLabels: Record<IssueStatus, string> = {
-  backlog: "待整理",
-  todo: "待办",
-  in_progress: "进行中",
-  in_review: "审核中",
-  done: "已完成",
-  blocked: "受阻",
-  cancelled: "已取消",
-};
 const progressSegmentClasses: Record<IssueStatus, string> = {
   backlog: "bg-muted-foreground/40",
   todo: "bg-blue-500",
@@ -399,6 +390,7 @@ function SubIssueProgressSummaryStrip({
   summary: SubIssueProgressSummary;
   issueLinkState?: unknown;
 }) {
+  const { t } = useTranslation();
   const target = summary.target;
   const targetIssue = target?.issue ?? null;
   const targetPathId = targetIssue?.identifier ?? targetIssue?.id ?? "";
@@ -413,18 +405,18 @@ function SubIssueProgressSummaryStrip({
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <span className="font-medium text-foreground">
-              {summary.doneCount}/{summary.totalCount} 已完成
+              {t("pages.issues.doneCount", { done: summary.doneCount, total: summary.totalCount })}
             </span>
             <span className="text-muted-foreground">
-              {summary.inProgressCount} 进行中
+              {t("pages.issues.inProgressCount", { count: summary.inProgressCount })}
             </span>
             <span className="text-muted-foreground">
-              {summary.blockedCount} 受阻
+              {t("pages.issues.blockedCount", { count: summary.blockedCount })}
             </span>
           </div>
           <div
             role="progressbar"
-            aria-label="子任务完成进度"
+            aria-label={t("pages.issues.subTaskProgressAria")}
             aria-valuemin={0}
             aria-valuenow={summary.doneCount}
             aria-valuemax={summary.totalCount}
@@ -435,7 +427,7 @@ function SubIssueProgressSummaryStrip({
                 key={status}
                 className={cn("h-full", progressSegmentClasses[status])}
                 style={{ width: `${(count / summary.totalCount) * 100}%` }}
-                title={`${issueStatusLabels[status]}: ${count}`}
+                title={`${t(`pages.issues.status.${status}`)}: ${count}`}
                 aria-hidden="true"
               />
             ))}
@@ -446,7 +438,7 @@ function SubIssueProgressSummaryStrip({
           {target && targetIssue ? (
             <>
               <div className="text-xs font-medium text-muted-foreground">
-                {target.kind === "next" ? "下一项" : "等待解除阻塞"}
+                {target.kind === "next" ? t("pages.issues.next") : t("pages.issues.waitingForUnblock")}
               </div>
               <Link
                 to={createIssueDetailPath(targetPathId)}
@@ -461,11 +453,11 @@ function SubIssueProgressSummaryStrip({
               </Link>
             </>
           ) : summary.totalCount === 0 ? (
-            <div className="text-sm font-medium text-foreground">无活跃子任务</div>
+            <div className="text-sm font-medium text-foreground">{t("pages.issues.noActiveSubTasks")}</div>
           ) : summary.doneCount === summary.totalCount ? (
-            <div className="text-sm font-medium text-foreground">子任务均已完成</div>
+            <div className="text-sm font-medium text-foreground">{t("pages.issues.subTasksAllDone")}</div>
           ) : (
-            <div className="text-sm font-medium text-foreground">无可执行子任务</div>
+            <div className="text-sm font-medium text-foreground">{t("pages.issues.noExecutableSubTasks")}</div>
           )}
         </div>
       </div>
@@ -735,7 +727,7 @@ export function IssuesList({
     if (currentUserId) {
       options.set(`user:${currentUserId}`, {
         id: `user:${currentUserId}`,
-        label: currentUserId === "local-board" ? "看板" : "我",
+        label: currentUserId === "local-board" ? t("pages.agentDetail.board") : t("pages.issues.me"),
         kind: "user",
         searchText: currentUserId === "local-board" ? "board me human local-board" : `me board human ${currentUserId}`,
       });
@@ -943,7 +935,7 @@ export function IssuesList({
         })
         .map((key) => ({
           key,
-          label: key === "__no_workspace" ? "无工作区" : (workspaceNameMap.get(key) ?? key.slice(0, 8)),
+          label: key === "__no_workspace" ? t("pages.issues.noWorkspace") : (workspaceNameMap.get(key) ?? key.slice(0, 8)),
           items: groups[key]!,
         }));
     }
@@ -958,7 +950,7 @@ export function IssuesList({
         })
         .map((key) => ({
           key,
-          label: key === "__no_parent" ? "无父任务" : (issueTitleMap.get(key) ?? key.slice(0, 8)),
+          label: key === "__no_parent" ? t("pages.issues.noParent") : (issueTitleMap.get(key) ?? key.slice(0, 8)),
           items: groups[key]!,
         }));
     }
@@ -971,9 +963,9 @@ export function IssuesList({
       key,
       label:
         key === "__unassigned"
-          ? "未分配"
+          ? t("pages.issues.unassigned")
           : key.startsWith("__user:")
-            ? (formatAssigneeUserLabel(key.slice("__user:".length), currentUserId, companyUserLabelMap) ?? "用户")
+            ? (formatAssigneeUserLabel(key.slice("__user:".length), currentUserId, companyUserLabelMap) ?? t("pages.issues.user"))
             : (agentName(key) ?? key.slice(0, 8)),
       items: groups[key]!,
     }));
@@ -1155,14 +1147,14 @@ export function IssuesList({
             <button
               className={`p-1.5 transition-colors ${viewState.viewMode === "list" ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               onClick={() => updateView({ viewMode: "list" })}
-              title="列表视图"
+              title={t("pages.issues.listAria")}
             >
               <List className="h-3.5 w-3.5" />
             </button>
             <button
               className={`p-1.5 transition-colors ${viewState.viewMode === "board" ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               onClick={() => updateView({ viewMode: "board" })}
-              title="看板视图"
+              title={t("pages.issues.boardAria")}
             >
               <Columns3 className="h-3.5 w-3.5" />
             </button>
@@ -1175,7 +1167,7 @@ export function IssuesList({
               size="icon"
               className={cn("hidden h-8 w-8 shrink-0 sm:inline-flex", viewState.nestingEnabled && "bg-accent")}
               onClick={() => updateView({ nestingEnabled: !viewState.nestingEnabled })}
-              title={viewState.nestingEnabled ? "关闭父子任务嵌套" : "启用父子任务嵌套"}
+              title={viewState.nestingEnabled ? t("pages.issues.disableNestingAria") : t("pages.issues.enableNestingAria")}
             >
               <ListTree className="h-3.5 w-3.5" />
             </Button>
@@ -1186,7 +1178,7 @@ export function IssuesList({
             visibleColumnSet={visibleIssueColumnSet}
             onToggleColumn={toggleIssueColumn}
             onResetColumns={() => setIssueColumns(DEFAULT_INBOX_ISSUE_COLUMNS)}
-            title="选择任务列表中显示的列"
+            title={t("pages.issues.columnPickerAria")}
             iconOnly
           />
 
@@ -1208,19 +1200,19 @@ export function IssuesList({
           {viewState.viewMode === "list" && (
             <Popover>
               <PopoverTrigger asChild>
-                <Button variant="outline" size="icon" className="h-8 w-8 shrink-0" title="排序">
+                <Button variant="outline" size="icon" className="h-8 w-8 shrink-0" title={t("pages.issues.sortAria")}>
                   <ArrowUpDown className="h-3.5 w-3.5" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent align="end" className="w-48 p-0">
                 <div className="p-2 space-y-0.5">
                   {([
-                    ["workflow", "流程"],
-                    ["status", "状态"],
-                    ["priority", "优先级"],
-                    ["title", "标题"],
-                    ["created", "创建时间"],
-                    ["updated", "更新时间"],
+                    ["workflow", t("pages.issues.sort.workflow")],
+                    ["status", t("pages.issues.sort.status")],
+                    ["priority", t("pages.issues.sort.priority")],
+                    ["title", t("pages.issues.sort.title")],
+                    ["created", t("pages.issues.sort.created")],
+                    ["updated", t("pages.issues.sort.updated")],
                   ] as const).map(([field, label]) => (
                     <button
                       key={field}
@@ -1252,19 +1244,19 @@ export function IssuesList({
           {viewState.viewMode === "list" && (
             <Popover>
               <PopoverTrigger asChild>
-                <Button variant="outline" size="icon" className="h-8 w-8 shrink-0" title="分组">
+                <Button variant="outline" size="icon" className="h-8 w-8 shrink-0" title={t("pages.issues.groupAria")}>
                   <Layers className="h-3.5 w-3.5" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent align="end" className="w-44 p-0">
                 <div className="p-2 space-y-0.5">
                   {([
-                    ["status", "状态"],
-                    ["priority", "优先级"],
-                    ["assignee", "负责人"],
-                    ["workspace", "工作区"],
-                    ["parent", "父任务"],
-                    ["none", "不分组"],
+                    ["status", t("pages.issues.group.status")],
+                    ["priority", t("pages.issues.group.priority")],
+                    ["assignee", t("pages.issues.group.assignee")],
+                    ["workspace", t("pages.issues.group.workspace")],
+                    ["parent", t("pages.issues.group.parent")],
+                    ["none", t("pages.issues.group.none")],
                   ] as const).map(([value, label]) => (
                     <button
                       key={value}
@@ -1288,18 +1280,18 @@ export function IssuesList({
       {error && <p className="text-sm text-destructive">{error.message}</p>}
       {!searchWithinLoadedIssues && normalizedIssueSearch.length > 0 && searchedIssues.length === ISSUE_SEARCH_RESULT_LIMIT && (
         <p className="text-xs text-muted-foreground">
-          最多显示 {ISSUE_SEARCH_RESULT_LIMIT} 条匹配结果。请细化搜索条件。
+          {t("pages.issues.searchLimitReached", { limit: ISSUE_SEARCH_RESULT_LIMIT })}
         </p>
       )}
       {boardColumnLimitReached && (
         <p className="text-xs text-muted-foreground">
-          部分看板列最多显示 {ISSUE_BOARD_COLUMN_RESULT_LIMIT} 条任务。请细化筛选或搜索以查看其余结果。
+          {t("pages.issues.boardLimitReached", { limit: ISSUE_BOARD_COLUMN_RESULT_LIMIT })}
         </p>
       )}
       {!isLoading && filtered.length === 0 && viewState.viewMode === "list" && (
         <EmptyState
           icon={CircleDot}
-          message="没有符合当前筛选或搜索条件的任务。"
+          message={t("pages.issues.emptyFiltered")}
           action={createActionLabel}
           onAction={() => openCreateIssueDialog()}
         />
@@ -1402,8 +1394,8 @@ export function IssuesList({
                         if (!blockerIssue) return null;
                         const label = blockerIssue.identifier ?? blockerIssue.id.slice(0, 8);
                         const blockerStep = checklistMeta.stepNumberByIssueId.get(blockerId);
-                        const blockerStepSuffix = blockerStep ? ` · 步骤 ${blockerStep}` : "";
-                        const chipLabel = `被 ${label} 阻塞${blockerStepSuffix}`;
+                        const blockerStepSuffix = blockerStep ? t("pages.issues.stepSuffix", { step: blockerStep }) : "";
+                        const chipLabel = t("pages.issues.blockedBy", { label, stepSuffix: blockerStepSuffix });
                         return (
                           <button
                             key={blockerId}
@@ -1452,18 +1444,18 @@ export function IssuesList({
                           <>
                             {hasChildren && !isExpanded ? (
                               <span className="ml-1.5 text-xs text-muted-foreground">
-                                （{totalDescendants} 个子任务）
+                                {t("pages.issues.subTaskCount", { count: totalDescendants })}
                               </span>
                             ) : null}
                             {issueBadge ? (
-                              issueBadge === "已暂停" ? (
+                              issueBadge === t("pages.issues.paused") ? (
                                 <span
                                   className={cn("ml-1.5 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-medium", statusBadge.paused)}
-                                  aria-label="已暂停"
-                                  title="已暂停"
+                                  aria-label={t("pages.issues.paused")}
+                                  title={t("pages.issues.paused")}
                                 >
                                   <CircleSlash2 className="h-3 w-3" />
-                                  已暂停
+                                  {t("pages.issues.paused")}
                                 </span>
                               ) : (
                                 <span className="ml-1.5 inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
@@ -1550,7 +1542,7 @@ export function IssuesList({
                                         <Identity name={agentName(issue.assigneeAgentId)!} size="sm" className="min-w-0" />
                                       ) : issue.assigneeUserId ? (
                                         <Identity
-                                          name={assigneeUserLabel ?? "用户"}
+                                          name={assigneeUserLabel ?? t("pages.issues.user")}
                                           avatarUrl={assigneeUserProfile?.image ?? null}
                                           size="sm"
                                           className="min-w-0"
@@ -1560,7 +1552,7 @@ export function IssuesList({
                                           <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-muted-foreground/35 bg-muted/30">
                                             <User className="h-3.5 w-3.5" />
                                           </span>
-                                          负责人
+                                          {t("pages.issues.assigneeLabel")}
                                         </span>
                                       )}
                                     </button>
@@ -1573,7 +1565,7 @@ export function IssuesList({
                                   >
                                     <input
                                       className="mb-1 w-full border-b border-border bg-transparent px-2 py-1.5 text-xs outline-none placeholder:text-muted-foreground/50"
-                                      placeholder="搜索负责人..."
+                                      placeholder={t("pages.issues.searchAssignee")}
                                       value={assigneeSearch}
                                       onChange={(e) => setAssigneeSearch(e.target.value)}
                                       autoFocus
@@ -1590,7 +1582,7 @@ export function IssuesList({
                                           assignIssue(issue.id, null, null);
                                         }}
                                       >
-                                        无负责人
+                                        {t("pages.issues.noAssignee")}
                                       </button>
                                       {currentUserId && (
                                         <button
@@ -1605,7 +1597,7 @@ export function IssuesList({
                                           }}
                                         >
                                           <User className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                                          <span>我</span>
+                                          <span>{t("pages.issues.me")}</span>
                                         </button>
                                       )}
                                       {(agents ?? [])

@@ -4,6 +4,7 @@
   "layout.sidebar.inbox": "收件箱",
   "layout.sidebar.sectionWork": "工作",
   "layout.sidebar.issues": "任务",
+  "layout.sidebar.issueFallback": "任务",
   "layout.sidebar.routines": "例行程序",
   "layout.sidebar.goals": "目标",
   "layout.sidebar.workspaces": "工作区",

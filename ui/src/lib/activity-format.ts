@@ -22,70 +22,70 @@ interface ActivityFormatOptions {
 }
 
 const ACTIVITY_ROW_VERBS: Record<string, string> = {
-  "issue.created": "created",
-  "issue.updated": "updated",
-  "issue.checked_out": "checked out",
-  "issue.released": "released",
-  "issue.comment_added": "commented on",
-  "issue.comment_cancelled": "cancelled a queued comment on",
-  "issue.attachment_added": "attached file to",
-  "issue.attachment_removed": "removed attachment from",
-  "issue.document_created": "created document for",
-  "issue.document_updated": "updated document on",
-  "issue.document_deleted": "deleted document from",
-  "issue.commented": "commented on",
-  "issue.deleted": "deleted",
-  "agent.created": "created",
-  "agent.updated": "updated",
-  "agent.paused": "paused",
-  "agent.resumed": "resumed",
-  "agent.terminated": "terminated",
-  "agent.key_created": "created API key for",
-  "agent.budget_updated": "updated budget for",
-  "agent.runtime_session_reset": "reset session for",
-  "heartbeat.invoked": "invoked heartbeat for",
-  "heartbeat.cancelled": "cancelled heartbeat for",
-  "approval.created": "requested approval",
-  "approval.approved": "approved",
-  "approval.rejected": "rejected",
-  "project.created": "created",
-  "project.updated": "updated",
-  "project.deleted": "deleted",
-  "goal.created": "created",
-  "goal.updated": "updated",
-  "goal.deleted": "deleted",
-  "cost.reported": "reported cost for",
-  "cost.recorded": "recorded cost for",
-  "company.created": "created company",
-  "company.updated": "updated company",
-  "company.archived": "archived",
-  "company.budget_updated": "updated budget for",
+  "issue.created": "创建了",
+  "issue.updated": "更新了",
+  "issue.checked_out": "检出了",
+  "issue.released": "释放了",
+  "issue.comment_added": "评论了",
+  "issue.comment_cancelled": "取消了排队评论",
+  "issue.attachment_added": "上传了附件到",
+  "issue.attachment_removed": "删除了附件",
+  "issue.document_created": "创建了文档",
+  "issue.document_updated": "更新了文档",
+  "issue.document_deleted": "删除了文档",
+  "issue.commented": "评论了",
+  "issue.deleted": "删除了",
+  "agent.created": "创建了",
+  "agent.updated": "更新了",
+  "agent.paused": "暂停了",
+  "agent.resumed": "恢复了",
+  "agent.terminated": "终止了",
+  "agent.key_created": "创建了 API 密鑰",
+  "agent.budget_updated": "更新了预算",
+  "agent.runtime_session_reset": "重置了会话",
+  "heartbeat.invoked": "触发了心跳",
+  "heartbeat.cancelled": "取消了心跳",
+  "approval.created": "请求了审批",
+  "approval.approved": "已批准",
+  "approval.rejected": "已拒绝",
+  "project.created": "创建了",
+  "project.updated": "更新了",
+  "project.deleted": "删除了",
+  "goal.created": "创建了",
+  "goal.updated": "更新了",
+  "goal.deleted": "删除了",
+  "cost.reported": "上报了费用",
+  "cost.recorded": "记录了费用",
+  "company.created": "创建了公司",
+  "company.updated": "更新了公司",
+  "company.archived": "封存了",
+  "company.budget_updated": "更新了公司预算",
 };
 
 const ISSUE_ACTIVITY_LABELS: Record<string, string> = {
-  "issue.created": "created the issue",
-  "issue.updated": "updated the issue",
-  "issue.checked_out": "checked out the issue",
-  "issue.released": "released the issue",
-  "issue.comment_added": "added a comment",
-  "issue.comment_cancelled": "cancelled a queued comment",
-  "issue.feedback_vote_saved": "saved feedback on an AI output",
-  "issue.attachment_added": "added an attachment",
-  "issue.attachment_removed": "removed an attachment",
-  "issue.document_created": "created a document",
-  "issue.document_updated": "updated a document",
-  "issue.document_deleted": "deleted a document",
-  "issue.deleted": "deleted the issue",
-  "agent.created": "created an agent",
-  "agent.updated": "updated the agent",
-  "agent.paused": "paused the agent",
-  "agent.resumed": "resumed the agent",
-  "agent.terminated": "terminated the agent",
-  "heartbeat.invoked": "invoked a heartbeat",
-  "heartbeat.cancelled": "cancelled a heartbeat",
-  "approval.created": "requested approval",
-  "approval.approved": "approved",
-  "approval.rejected": "rejected",
+  "issue.created": "创建了任务",
+  "issue.updated": "更新了任务",
+  "issue.checked_out": "检出了任务",
+  "issue.released": "释放了任务",
+  "issue.comment_added": "添加了评论",
+  "issue.comment_cancelled": "取消了排队评论",
+  "issue.feedback_vote_saved": "保存了 AI 输出的反馈",
+  "issue.attachment_added": "添加了附件",
+  "issue.attachment_removed": "删除了附件",
+  "issue.document_created": "创建了文档",
+  "issue.document_updated": "更新了文档",
+  "issue.document_deleted": "删除了文档",
+  "issue.deleted": "删除了任务",
+  "agent.created": "创建了代理",
+  "agent.updated": "更新了代理",
+  "agent.paused": "暂停了代理",
+  "agent.resumed": "恢复了代理",
+  "agent.terminated": "终止了代理",
+  "heartbeat.invoked": "触发了心跳",
+  "heartbeat.cancelled": "取消了心跳",
+  "approval.created": "请求了审批",
+  "approval.approved": "已批准",
+  "approval.rejected": "已拒绝",
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -121,11 +121,11 @@ function readIssueReferences(details: ActivityDetails, key: string): ActivityIss
 }
 
 function formatUserLabel(userId: string | null | undefined, options: ActivityFormatOptions = {}): string {
-  if (!userId || userId === "local-board") return "Board";
-  if (options.currentUserId && userId === options.currentUserId) return "You";
+  if (!userId || userId === "local-board") return "看板";
+  if (options.currentUserId && userId === options.currentUserId) return "我";
   const profile = options.userProfileMap?.get(userId);
   if (profile) return profile.label;
-  return `user ${userId.slice(0, 5)}`;
+  return `用户 ${userId.slice(0, 5)}`;
 }
 
 function formatParticipantLabel(participant: ActivityParticipant, options: ActivityFormatOptions): string {
@@ -159,14 +159,14 @@ function formatIssueUpdatedVerb(details: ActivityDetails): string | null {
   if (details.status !== undefined) {
     const from = previous.status;
     return from
-      ? `changed status from ${humanizeValue(from)} to ${humanizeValue(details.status)} on`
-      : `changed status to ${humanizeValue(details.status)} on`;
+      ? `将状态从 ${humanizeValue(from)} 改为 ${humanizeValue(details.status)}，涉及`
+      : `将状态改为 ${humanizeValue(details.status)}，涉及`;
   }
   if (details.priority !== undefined) {
     const from = previous.priority;
     return from
-      ? `changed priority from ${humanizeValue(from)} to ${humanizeValue(details.priority)} on`
-      : `changed priority to ${humanizeValue(details.priority)} on`;
+      ? `将优先级从 ${humanizeValue(from)} 改为 ${humanizeValue(details.priority)}，涉及`
+      : `将优先级改为 ${humanizeValue(details.priority)}，涉及`;
   }
   return null;
 }
@@ -193,26 +193,26 @@ function formatIssueUpdatedAction(details: ActivityDetails, options: ActivityFor
     const from = previous.status;
     parts.push(
       from
-        ? `changed the status from ${humanizeValue(from)} to ${humanizeValue(details.status)}`
-        : `changed the status to ${humanizeValue(details.status)}`,
+        ? `将状态从 ${humanizeValue(from)} 改为 ${humanizeValue(details.status)}`
+        : `将状态改为 ${humanizeValue(details.status)}`,
     );
   }
   if (details.priority !== undefined) {
     const from = previous.priority;
     parts.push(
       from
-        ? `changed the priority from ${humanizeValue(from)} to ${humanizeValue(details.priority)}`
-        : `changed the priority to ${humanizeValue(details.priority)}`,
+        ? `将优先级从 ${humanizeValue(from)} 改为 ${humanizeValue(details.priority)}`
+        : `将优先级改为 ${humanizeValue(details.priority)}`,
     );
   }
   if (details.assigneeAgentId !== undefined || details.assigneeUserId !== undefined) {
     const assigneeName = formatAssigneeName(details, options);
-    parts.push(assigneeName ? `assigned the issue to ${assigneeName}` : "unassigned the issue");
+    parts.push(assigneeName ? `将任务指派给 ${assigneeName}` : "取消指派");
   }
-  if (details.title !== undefined) parts.push("updated the title");
-  if (details.description !== undefined) parts.push("updated the description");
+  if (details.title !== undefined) parts.push("更新了标题");
+  if (details.description !== undefined) parts.push("更新了描述");
 
-  return parts.length > 0 ? parts.join(", ") : null;
+  return parts.length > 0 ? parts.join("、") : null;
 }
 
 function formatStructuredIssueChange(input: {
@@ -228,30 +228,30 @@ function formatStructuredIssueChange(input: {
     const added = readIssueReferences(details, "addedBlockedByIssues").map(formatIssueReferenceLabel);
     const removed = readIssueReferences(details, "removedBlockedByIssues").map(formatIssueReferenceLabel);
     if (added.length > 0 && removed.length === 0) {
-      const changed = formatChangedEntityLabel("blocker", "blockers", added);
-      return input.forIssueDetail ? `added ${changed}` : `added ${changed} to`;
+      const changed = formatChangedEntityLabel("阻塑项", "阻塑项", added);
+      return input.forIssueDetail ? `添加了 ${changed}` : `添加了 ${changed}，涉及`;
     }
     if (removed.length > 0 && added.length === 0) {
-      const changed = formatChangedEntityLabel("blocker", "blockers", removed);
-      return input.forIssueDetail ? `removed ${changed}` : `removed ${changed} from`;
+      const changed = formatChangedEntityLabel("阻塑项", "阻塑项", removed);
+      return input.forIssueDetail ? `移除了 ${changed}` : `移除了 ${changed}，涉及`;
     }
-    return input.forIssueDetail ? "updated blockers" : "updated blockers on";
+    return input.forIssueDetail ? "更新了阻塑项" : "更新了阻塑项，涉及";
   }
 
   if (input.action === "issue.reviewers_updated" || input.action === "issue.approvers_updated") {
     const added = readParticipants(details, "addedParticipants").map((participant) => formatParticipantLabel(participant, input.options));
     const removed = readParticipants(details, "removedParticipants").map((participant) => formatParticipantLabel(participant, input.options));
-    const singular = input.action === "issue.reviewers_updated" ? "reviewer" : "approver";
-    const plural = input.action === "issue.reviewers_updated" ? "reviewers" : "approvers";
+    const singular = input.action === "issue.reviewers_updated" ? "审阅人" : "审批人";
+    const plural = input.action === "issue.reviewers_updated" ? "审阅人" : "审批人";
     if (added.length > 0 && removed.length === 0) {
       const changed = formatChangedEntityLabel(singular, plural, added);
-      return input.forIssueDetail ? `added ${changed}` : `added ${changed} to`;
+      return input.forIssueDetail ? `添加了 ${changed}` : `添加了 ${changed}，涉及`;
     }
     if (removed.length > 0 && added.length === 0) {
       const changed = formatChangedEntityLabel(singular, plural, removed);
-      return input.forIssueDetail ? `removed ${changed}` : `removed ${changed} from`;
+      return input.forIssueDetail ? `移除了 ${changed}` : `移除了 ${changed}，涉及`;
     }
-    return input.forIssueDetail ? `updated ${plural}` : `updated ${plural} on`;
+    return input.forIssueDetail ? `更新了${plural}` : `更新了${plural}，涉及`;
   }
 
   return null;

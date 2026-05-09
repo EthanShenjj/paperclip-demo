@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import type {
   Agent,
   AdapterEnvironmentTestResult,
@@ -171,6 +172,7 @@ const claudeThinkingEffortOptions = [
 /* ---- Form ---- */
 
 export function AgentConfigForm(props: AgentConfigFormProps) {
+  const { t } = useTranslation();
   const { mode, adapterModels: externalModels } = props;
   const isCreate = mode === "create";
   const cards = props.sectionLayout === "cards";
@@ -485,13 +487,13 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
       {isDirty && !props.hideInlineSave && (
         <div className="sticky top-0 z-10 flex items-center justify-end px-4 py-2 bg-background/90 backdrop-blur-sm border-b border-primary/20">
           <div className="flex items-center gap-3">
-            <span className="text-xs text-muted-foreground">Unsaved changes</span>
+            <span className="text-xs text-muted-foreground">{t("pages.agentConfig.unsavedChanges")}</span>
             <Button
               size="sm"
               onClick={handleSave}
               disabled={!isCreate && props.isSaving}
             >
-              {!isCreate && props.isSaving ? "Saving..." : "Save"}
+              {!isCreate && props.isSaving ? t("pages.agentConfig.saving") : t("pages.agentConfig.save")}
             </Button>
           </div>
         </div>
@@ -501,42 +503,42 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
       {!isCreate && (
         <div className={cn(!cards && "border-b border-border")}>
           {cards
-            ? <h3 className="text-sm font-medium mb-3">Identity</h3>
-            : <div className="px-4 py-2 text-xs font-medium text-muted-foreground">Identity</div>
+            ? <h3 className="text-sm font-medium mb-3">{t("pages.agentConfig.sections.identity")}</h3>
+            : <div className="px-4 py-2 text-xs font-medium text-muted-foreground">{t("pages.agentConfig.sections.identity")}</div>
           }
           <div className={cn(cards ? "border border-border rounded-lg p-4 space-y-3" : "px-4 pb-3 space-y-3")}>
-            <Field label="名称" hint={help.name}>
+            <Field label={t("pages.agentConfig.fieldName")} hint={t("pages.agentConfig.help.name")}>
               <DraftInput
                 value={eff("identity", "name", props.agent.name)}
                 onCommit={(v) => mark("identity", "name", v)}
                 immediate
                 className={inputClass}
-                placeholder="代理名称"
+                placeholder={t("pages.agentConfig.placeholderName")}
               />
             </Field>
-            <Field label="标题" hint={help.title}>
+            <Field label={t("pages.agentConfig.fieldTitle")} hint={t("pages.agentConfig.help.title")}>
               <DraftInput
                 value={eff("identity", "title", props.agent.title ?? "")}
                 onCommit={(v) => mark("identity", "title", v || null)}
                 immediate
                 className={inputClass}
-                placeholder="例如：工程副总裁"
+                placeholder={t("pages.agentConfig.placeholderTitle")}
               />
             </Field>
-            <Field label="汇报对象" hint={help.reportsTo}>
+            <Field label={t("pages.agentConfig.fieldReportsTo")} hint={t("pages.agentConfig.help.reportsTo")}>
               <ReportsToPicker
                 agents={companyAgents}
                 value={eff("identity", "reportsTo", props.agent.reportsTo ?? null)}
                 onChange={(id) => mark("identity", "reportsTo", id)}
                 excludeAgentIds={[props.agent.id]}
-                chooseLabel="Choose manager…"
+                chooseLabel={t("pages.agentConfig.chooseManager")}
               />
             </Field>
-            <Field label="能力" hint={help.capabilities}>
+            <Field label={t("pages.agentConfig.fieldCapabilities")} hint={t("pages.agentConfig.help.capabilities")}>
               <MarkdownEditor
                 value={eff("identity", "capabilities", props.agent.capabilities ?? "") ?? ""}
                 onChange={(v) => mark("identity", "capabilities", v || null)}
-                placeholder="描述该代理可以做什么..."
+                placeholder={t("pages.agentConfig.placeholderCapabilities")}
                 contentClassName="min-h-[44px] text-sm font-mono"
                 imageUploadHandler={async (file) => {
                   const asset = await uploadMarkdownImage.mutateAsync({
@@ -549,7 +551,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
             </Field>
             {isLocal && !props.hidePromptTemplate && (
               <>
-                <Field label="提示词模板" hint={help.promptTemplate}>
+                <Field label={t("pages.agentConfig.fieldPromptTemplate")} hint={t("pages.agentConfig.help.promptTemplate")}>
                   <MarkdownEditor
                     value={eff(
                       "adapterConfig",
@@ -557,7 +559,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
                       String(config.promptTemplate ?? ""),
                     )}
                     onChange={(v) => mark("adapterConfig", "promptTemplate", v ?? "")}
-                    placeholder="你是代理 {{ agent.name }}。你的角色是 {{ agent.role }}..."
+                    placeholder={t("pages.agentConfig.placeholderPromptTemplate")}
                     contentClassName="min-h-[88px] text-sm font-mono"
                     imageUploadHandler={async (file) => {
                       const namespace = `agents/${props.agent.id}/prompt-template`;
@@ -567,7 +569,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
                   />
                 </Field>
                 <div className="rounded-md border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">
-                  Prompt template is replayed on every heartbeat. Keep it compact and dynamic to avoid recurring token cost and cache churn.
+                  {t("pages.agentConfig.promptTemplateWarning")}
                 </div>
               </>
             )}
@@ -579,13 +581,13 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
       {environmentsEnabled ? (
         <div className={cn(!cards && (isCreate ? "border-t border-border" : "border-b border-border"))}>
           {cards
-            ? <h3 className="text-sm font-medium mb-3">Execution</h3>
-            : <div className="px-4 py-2 text-xs font-medium text-muted-foreground">Execution</div>
+            ? <h3 className="text-sm font-medium mb-3">{t("pages.agentConfig.sections.execution")}</h3>
+            : <div className="px-4 py-2 text-xs font-medium text-muted-foreground">{t("pages.agentConfig.sections.execution")}</div>
           }
           <div className={cn(cards ? "border border-border rounded-lg p-4 space-y-3" : "px-4 pb-3 space-y-3")}>
             <Field
-              label="默认环境"
-              hint="Agent-level default execution target. Project and issue settings can still override this."
+              label={t("pages.agentConfig.fieldDefaultEnvironment")}
+              hint={t("pages.agentConfig.help.defaultEnvironment")}
             >
               <select
                 className={inputClass}
@@ -599,7 +601,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
                   mark("identity", "defaultEnvironmentId", nextValue || null);
                 }}
               >
-                <option value="">Company default (Local)</option>
+                <option value="">{t("pages.agentConfig.companyDefaultLocal")}</option>
                 {runnableEnvironments.map((environment) => (
                   <option key={environment.id} value={environment.id}>
                     {environment.name} · {environment.driver}
@@ -615,8 +617,8 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
       <div className={cn(!cards && (isCreate ? "border-t border-border" : "border-b border-border"))}>
         <div className={cn(cards ? "flex items-center justify-between mb-3" : "px-4 py-2 flex items-center justify-between gap-2")}>
           {cards
-            ? <h3 className="text-sm font-medium">Adapter</h3>
-            : <span className="text-xs font-medium text-muted-foreground">Adapter</span>
+            ? <h3 className="text-sm font-medium">{t("pages.agentConfig.sections.adapter")}</h3>
+            : <span className="text-xs font-medium text-muted-foreground">{t("pages.agentConfig.sections.adapter")}</span>
           }
           {showAdapterTestEnvironmentButton && (
             <Button
@@ -627,13 +629,13 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
               onClick={() => testEnvironment.mutate()}
               disabled={testEnvironment.isPending || !selectedCompanyId}
             >
-              {testEnvironment.isPending ? "Testing..." : "Test environment"}
+              {testEnvironment.isPending ? t("pages.agentConfig.testing") : t("pages.agentConfig.testEnvironment")}
             </Button>
           )}
         </div>
         <div className={cn(cards ? "border border-border rounded-lg p-4 space-y-3" : "px-4 pb-3 space-y-3")}>
           {showAdapterTypeField && (
-            <Field label="适配器类型" hint={help.adapterType}>
+            <Field label={t("pages.agentConfig.fieldAdapterType")} hint={t("pages.agentConfig.help.adapterType")}>
               <AdapterTypeDropdown
                 value={adapterType}
                 disabledTypes={disabledTypes}
@@ -691,7 +693,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
             <div className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
               {testEnvironment.error instanceof Error
                 ? testEnvironment.error.message
-                : "Environment test failed"}
+                : t("pages.agentConfig.testFailed")}
             </div>
           )}
 
@@ -701,7 +703,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
 
           {/* Working directory */}
           {showLegacyWorkingDirectoryField && (
-            <Field label="工作目录（已弃用）" hint={help.cwd}>
+            <Field label={t("pages.agentConfig.fieldCwdDeprecated")} hint={t("pages.agentConfig.help.cwd")}>
               <div className="flex items-center gap-2 rounded-md border border-border px-2.5 py-1.5">
                 <FolderOpen className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 <DraftInput
@@ -727,11 +729,11 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
           {/* Prompt template (create mode only — edit mode shows this in Identity) */}
           {isLocal && isCreate && (
             <>
-              <Field label="提示词模板" hint={help.promptTemplate}>
+              <Field label={t("pages.agentConfig.fieldPromptTemplate")} hint={t("pages.agentConfig.help.promptTemplate")}>
                 <MarkdownEditor
                   value={val!.promptTemplate}
                   onChange={(v) => set!({ promptTemplate: v })}
-                  placeholder="你是代理 {{ agent.name }}。你的角色是 {{ agent.role }}..."
+                  placeholder={t("pages.agentConfig.placeholderPromptTemplate")}
                   contentClassName="min-h-[88px] text-sm font-mono"
                   imageUploadHandler={async (file) => {
                     const namespace = "agents/drafts/prompt-template";
@@ -741,7 +743,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
                 />
               </Field>
               <div className="rounded-md border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">
-                Prompt template is replayed on every heartbeat. Prefer small task framing and variables like <code>{"{{ context.* }}"}</code> or <code>{"{{ run.* }}"}</code>; avoid repeating stable instructions here.
+                {t("pages.agentConfig.promptTemplateWarningCreate")}
               </div>
             </>
           )}
@@ -755,11 +757,11 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
       {isLocal && (
         <div className={cn(!cards && "border-b border-border")}>
           {cards
-            ? <h3 className="text-sm font-medium mb-3">Permissions &amp; Configuration</h3>
-            : <div className="px-4 py-2 text-xs font-medium text-muted-foreground">Permissions &amp; Configuration</div>
+            ? <h3 className="text-sm font-medium mb-3">{t("pages.agentConfig.sections.permissions")}</h3>
+            : <div className="px-4 py-2 text-xs font-medium text-muted-foreground">{t("pages.agentConfig.sections.permissions")}</div>
           }
           <div className={cn(cards ? "border border-border rounded-lg p-4 space-y-3" : "px-4 pb-3 space-y-3")}>
-              <Field label="命令" hint={help.localCommand}>
+              <Field label={t("pages.agentConfig.fieldCommand")} hint={t("pages.agentConfig.help.localCommand")}>
                 <DraftInput
                   value={
                     isCreate

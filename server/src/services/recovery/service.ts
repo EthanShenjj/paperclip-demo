@@ -20,6 +20,7 @@ import {
   issueThreadInteractions,
   issues,
 } from "@paperclipai/db";
+import { messages } from "../../messages.js";
 import { parseObject, asBoolean, asNumber } from "../../adapters/utils.js";
 import { runningProcesses } from "../../adapters/index.js";
 import { forbidden, notFound } from "../../errors.js";
@@ -1294,29 +1295,18 @@ export function recoveryService(db: Db, deps: { enqueueWakeup: RecoveryWakeup })
     const retryReason = readNonEmptyString(parseObject(input.latestRun?.contextSnapshot)?.retryReason) ?? "unknown";
     const failureSummary = summarizeRunFailureForIssueComment(input.latestRun);
 
-    return [
-      "Paperclip exhausted automatic recovery for an assigned issue and created this explicit recovery task.",
-      "",
-      "## Source",
-      "",
-      `- Source issue: ${sourceIssue}`,
-      `- Previous source status: \`${input.previousStatus}\``,
-      `- Latest retry run: ${runLink}`,
-      `- Latest retry status: \`${input.latestRun?.status ?? "unknown"}\``,
-      `- Detected invariant: \`stranded_assigned_issue\``,
-      `- Retry reason: \`${retryReason}\``,
-      failureSummary ? `- Failure: ${failureSummary.trim()}` : "- Failure: none recorded",
-      "",
-      "## Ownership",
-      "",
-      "- Selected owner: the first invokable manager/creator/executive candidate with budget available.",
-      "",
-      "## Required Action",
-      "",
-      "- Inspect the latest run and source issue state.",
-      "- Fix the runtime/adapter problem, reassign the source issue, or convert the source issue into a clear manual-review state.",
-      "- When the source issue has a live execution path or has been intentionally resolved, mark this recovery issue done.",
-    ].join("\n");
+    return messages.recovery.strandedIssueRecoveryDescription({
+      sourceIssue,
+      previousStatus: input.previousStatus,
+      runLink,
+      runStatus: input.latestRun?.status ?? "unknown",
+      retryReason,
+      failureSummary: failureSummary ?? "",
+    });
+  }
+  
+  function buildStrandedIssueRecoveryTitle(issueIdentifierOrTitle: string) {
+    return `恢复搁置任务 ${issueIdentifierOrTitle}`;
   }
 
   async function ensureStrandedIssueRecoveryIssue(input: {
@@ -1336,7 +1326,7 @@ export function recoveryService(db: Db, deps: { enqueueWakeup: RecoveryWakeup })
     let recovery: Awaited<ReturnType<typeof issuesSvc.create>>;
     try {
       recovery = await issuesSvc.create(input.issue.companyId, {
-        title: `Recover stalled issue ${input.issue.identifier ?? input.issue.title}`,
+        title: buildStrandedIssueRecoveryTitle(input.issue.identifier ?? input.issue.title),
         description: buildStrandedIssueRecoveryDescription({
           issue: input.issue,
           latestRun: input.latestRun,
@@ -1404,19 +1394,14 @@ export function recoveryService(db: Db, deps: { enqueueWakeup: RecoveryWakeup })
     const retryReason = readNonEmptyString(parseObject(input.latestRun?.contextSnapshot)?.retryReason) ?? "none";
     const failureSummary = summarizeRunFailureForIssueComment(input.latestRun);
 
-    return [
-      "Paperclip stopped automatic stranded-work recovery for this recovery issue.",
-      "",
-      `- Recovery issue: ${issueUiLink({ identifier: input.issue.identifier, id: input.issue.id }, input.prefix)}`,
-      `- Previous status: \`${input.previousStatus}\``,
-      `- Latest run: ${runLink}`,
-      `- Latest run status: \`${input.latestRun?.status ?? "unknown"}\``,
-      `- Retry reason: \`${retryReason}\``,
-      failureSummary ? `- Failure: ${failureSummary.trim()}` : "- Failure: none recorded",
-      "- Guard: recovery issues do not create nested `stranded_issue_recovery` issues.",
-      "",
-      "Next action: the current recovery owner should inspect the failed run evidence, restore a live execution path or record the manual resolution, then move this recovery issue out of `blocked`.",
-    ].join("\n");
+    return messages.recovery.stoppedAutomaticRecoveryDetailed({
+      issueLink: issueUiLink({ identifier: input.issue.identifier, id: input.issue.id }, input.prefix),
+      previousStatus: input.previousStatus,
+      runLink,
+      runStatus: input.latestRun?.status ?? "unknown",
+      retryReason,
+      failureSummary: failureSummary ?? "",
+    });
   }
 
   async function escalateStrandedRecoveryIssueInPlace(input: {
@@ -1531,16 +1516,10 @@ export function recoveryService(db: Db, deps: { enqueueWakeup: RecoveryWakeup })
 
     const prefix = await getCompanyIssuePrefix(input.issue.companyId);
     const recoveryLine = recoveryIssue
-      ? [
-        "",
-        `- Recovery issue: ${issueUiLink({ identifier: recoveryIssue.identifier, id: recoveryIssue.id }, prefix)}`,
-        "- Next action: the recovery owner should either restore a live execution path or record the manual resolution, then mark the recovery issue done.",
-      ].join("\n")
-      : [
-        "",
-        "- Recovery issue: none created because Paperclip could not find an invokable manager, creator, or executive owner with budget available.",
-        "- Next action: a board operator should assign an invokable recovery owner, fix the agent/runtime state, or record an intentional manual resolution.",
-      ].join("\n");
+      ? messages.recovery.recoveryIssueWithOwner(
+          issueUiLink({ identifier: recoveryIssue.identifier, id: recoveryIssue.id }, prefix)
+        )
+      : messages.recovery.recoveryIssueWithoutOwner();
 
     await issuesSvc.addComment(input.issue.id, `${input.comment}${recoveryLine}`, {});
 
@@ -1720,10 +1699,7 @@ export function recoveryService(db: Db, deps: { enqueueWakeup: RecoveryWakeup })
           issue,
           previousStatus: "in_progress",
           latestRun,
-          comment:
-            "Paperclip automatically retried continuation for this assigned `in_progress` issue after its live " +
-            `execution disappeared, but it still has no live execution path.${failureSummary ?? ""} ` +
-            "Moving it to `blocked` so it is visible for intervention.",
+          comment: messages.recovery.automaticRetryContinuationAfterDisappeared(failureSummary ?? ""),
         });
         if (updated) {
           result.escalated += 1;
